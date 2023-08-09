@@ -4,7 +4,7 @@ Hello! Welcome to the TetherCAD wiki! This page seeks to document the TetherCAD 
 
 ## Overview
 
-TetherCAD is a set of analysis tools to aid in the design of electromechanical tethers. These tethers can be used for robotics, space systems and more! The tool set is presented as a python library to promote ease-of-use and allow compatibility with a number of different systems. This library aims to help the user quickly and concisely answer the initial questions involved in a tether's or tethered-system's design. 
+TetherCAD is a set of analysis tools to aid in the design of electromechanical tethers. These tethers can be used for robotics, space systems and more! The tool set is presented as a python library to promote ease-of-use and allow compatibility with a number of different systems. This library aims to help the user quickly and concisely answer the high-level questions involved in a tether's or tethered-system's design.
 
 Currently the system consists of three main portions:
 * Geometry System
