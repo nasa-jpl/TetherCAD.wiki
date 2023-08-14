@@ -1,13 +1,5 @@
 # Overview
 
-This section provides a more in-depth usage for TetherCAD. It is split up into three main sections:
-
-* Geometry
-* Databases
-* Analyses
-
-# Geometry
-
 This section describes more detailed usage for TetherCADs geometry system. This system was created as a way for users to properly describe the construction of their tethers. These tethers are often manufactured by layering/wrapping materials from the inside out, and as a result the construction follows this methodology. 
 
 There are three main classes used within the geometry definition of a tether, each with its own intended purpose:
@@ -56,5 +48,9 @@ conductor = Layer("copper", "Conductor", 0.25)
 insulator = Wire("electrical", "fep", "FEP Insulated Wire", 0.15, innerLayer=conductor)
 ```
 
-A wire can also be set from an entry from a wire database. Grabbing entries from a wire database will be demonstrated in the database section, however once a wire entry has been selected, the 
+A wire can also be set from an entry from a wire database. Grabbing entries from a wire database will be demonstrated in the database section, however once a wire entry has been selected, the from_entry member function of Wire can be used to build a wire object from an entry like so: 
+
+```
+wire = Wire.from_entry(someEntry)
+```
 
