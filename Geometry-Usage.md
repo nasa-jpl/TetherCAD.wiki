@@ -56,5 +56,5 @@ conductor = Layer("copper", "Conductor", 0.25)
 insulator = Wire("electrical", "fep", "FEP Insulated Wire", 0.15, innerLayer=conductor)
 ```
 
-A wire can also be set from an entry from a wire database. 
+A wire can also be set from an entry from a wire database. Grabbing entries from a wire database will be demonstrated in the database section, however once a wire entry has been selected, the 
 
