@@ -16,16 +16,20 @@ A piece of simple example code building a tether is shown below:
 ```
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
+# Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
 insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
 
+# Arrange the wires in a list
 wireList = [insulator, insulator, insulator, insulator]
 
+# Build the layers of the tether
 core = Layer("fep", "Core", 0.25, color="black")
 memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
 strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
 abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
 
+# Pass to a tether design object
 tether = RoundTetherDesign("Example", abrasionLayer, 100)
 
 tether.illustrate()
