@@ -54,3 +54,23 @@ A wire can also be set from an entry from a wire database. Grabbing entries from
 wire = Wire.from_entry(someEntry)
 ```
 
+### RoundTetherDesign
+
+The RoundTetherDesign class represents the overall tether design. It takes a completed tree of Layer and Wire objects, performs some housekeeping, and couples it with context about the tether, such as its length. It provides information beyond the cross sectional design to analyses.
+
+A RoundTetherDesign object has three basic arguments:
+* name: The name of the tether.
+* layer: The outermost Layer of a tree representing a cross section design.
+* length: The length of the tether. 
+
+#### Identifying Specific Layers in a design
+
+In addition to providing context, the RoundTetherDesign object has the important function of assigning a "path" to each layer in the tree so it can be uniquely identified. These paths describe how the tree should be traversed to identify a given layer. Layers are numbered starting from 1 moving outside in, and have two letter designations: "L" and "M". 
+
+The "L" designation represents concentric organization. For example: "L1" represents the outermost layer of the tether, and "L3" represents the third concentric layer including the first. The "M" designation represents a radial organization. "M4" represents the 4th radial layer within a Layer's memberList. These designations are chained together into path strings to allow the user to select any layer within a design. For example: the designation: "L4M2L1" represents the 4th concentric layer's second memberList index's first inner layer. 
+
+The following figure depicts the resultant paths of each layer in a design:
+
+![Screenshot 2023-08-14 at 7 57 39 PM](https://github.jpl.nasa.gov/storage/user/10303/files/a14410ee-5e50-49a8-b5b6-2c0b65c477a8)
+
+
