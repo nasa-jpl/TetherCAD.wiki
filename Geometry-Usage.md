@@ -54,7 +54,7 @@ A wire can also be set from an entry from a wire database. Grabbing entries from
 wire = Wire.from_entry(someEntry)
 ```
 
-### RoundTetherDesign
+### RoundTetherDesign Class
 
 The RoundTetherDesign class represents the overall tether design. It takes a completed tree of Layer and Wire objects, performs some housekeeping, and couples it with context about the tether, such as its length. It provides information beyond the cross sectional design to analyses.
 
@@ -63,13 +63,27 @@ A RoundTetherDesign object has three basic arguments:
 * layer: The outermost Layer of a tree representing a cross section design.
 * length: The length of the tether. 
 
+The RoundTetherDesign class also has a number of useful helper functions that help to interact with the tree within a tether design:
+* tetherDetails() prints a set of details of the tether, and the layer details of each layer in the tree if the recursive flag is set to true.
+* illustrate() draws a representation of the tether's cross section using the illustrate function of the Layers and Wires in the tree. 
+* calculateMass() uses the layer information to estimate the mass of the tether. This is called on construction as well. 
+* findWires() returns the layer paths of all wires of a given type within the tree in a list. (Layer paths are explained in a quick subsection)
+* getLayerAtPath() returns a Layer/Wire object at a specific path within the tree. 
+* buildLayerList() returns a list of Layer/Wire objects from a list of specific paths within the tree. 
+* printLayerPaths() prints _all_ of the paths for Layer/Wire objects within the tree. 
+
 #### Identifying Specific Layers in a design
 
 In addition to providing context, the RoundTetherDesign object has the important function of assigning a "path" to each layer in the tree so it can be uniquely identified. These paths describe how the tree should be traversed to identify a given layer. Layers are numbered starting from 1 moving outside in, and have two letter designations: "L" and "M". 
 
-The "L" designation represents concentric organization. For example: "L1" represents the outermost layer of the tether, and "L3" represents the third concentric layer including the first. The "M" designation represents a radial organization. "M4" represents the 4th radial layer within a Layer's memberList. These designations are chained together into path strings to allow the user to select any layer within a design. For example: the designation: "L4M2L1" represents the 4th concentric layer's second memberList index's first inner layer. 
+The "L" designation represents concentric organization. For example: "L1" represents the outermost layer of the tether, and "L3" represents the third concentric layer including the first. The "M" designation represents a radial organization. "M4" represents the 4th radial layer within a Layer's memberList. These designations are chained together into path strings to allow the user to select any layer within a design. For example: the designation: "L3M2L1" represents the 3rd concentric layer's second memberList index's outer layer. 
 
-The following figure depicts the resultant paths of each layer in a design:
+The following figures depict the numbering rules for concentric and radial paths:
+
+![Screenshot 2023-08-15 at 4 24 19 PM](https://github.jpl.nasa.gov/storage/user/10303/files/f12f1b87-315f-45ed-a039-1750d50d57ca)
+![Screenshot 2023-08-15 at 4 24 56 PM](https://github.jpl.nasa.gov/storage/user/10303/files/ba26ee5b-2c27-4908-a4ea-69dbf9e13ecb)
+
+This figure shows the paths of all layers in the example tether:
 
 ![Screenshot 2023-08-14 at 7 57 39 PM](https://github.jpl.nasa.gov/storage/user/10303/files/a14410ee-5e50-49a8-b5b6-2c0b65c477a8)
 
