@@ -4,10 +4,11 @@ This page gives an overview of the database system within TetherCAD. The databas
 
 # Types of Databases
 
-There are two types of databases built into the system. The first is a material database
-
+There are two types of databases built into the system. The first is a material database. This database stores material properties to be used when constructing layers and by the various analyses. The second is a wire database. This database contains information on wires from vendors that can be used in designs, and either contains electrical or fiber optic wires. 
 
 ## Material Database
+
+
 
 ### Getting Material Properties
 
