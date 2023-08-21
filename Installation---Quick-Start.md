@@ -86,3 +86,13 @@ It then identifies the "paths" of all electrical wires within the tethers. When 
 These paths are split into lists to indicate which wires should be used for the send and return paths of the transmission line. 
 
 The dc_power_transmission_analysis is then called, passing tether object, a line input voltage of 500V, a desired power transmission of 1kW, the lists of send/return paths, and a boolean whether to output transmission information. 
+
+# Running Tests
+
+The tests for the system are built using pytest, and can be run from within the tethercad folder using the command:
+`python3 -m pytest tests/<test_filename>.py
+
+As of writing there are three test files: 
+* test_analyses.py
+* test_databases.py
+* test_tether_design.py
