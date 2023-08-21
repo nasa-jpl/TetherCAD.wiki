@@ -27,7 +27,7 @@ Because many different sources may use a number of different units, the units fo
 
 ### Adding Materials
 
-Materials can be added by simply modifying the existing .csv file. Simply fill in the fields and rerun the code and the new material will be added to the DataFrame. 
+Materials can be added by simply modifying the existing .csv file. Simply fill in the fields and rerun the code and the new material will be added to the DataFrame. A separate material database can be used. The DatabaseControl object can be initialized with a path that overrides the default (set to the databases folder within TetherCAD as a default) if desired. Any material database _must_ have the name: "material_DB.csv" and should follow the same format as the original. 
 
 ## Wire Databases
 
@@ -53,7 +53,7 @@ The unit for each column is added above the column, and this is used by the syst
 
 ### Optical Wire Database
 
-Similar to the electrical wire database, the optical wire database is used to record vendor-provided specs for optical fibers. Its format is similar to the electrical wire database, with the unit specified for each column, and provides the following information:
+Similar to the electrical wire database, the optical wire database is used to record vendor-provided specs for optical fibers. Its format is similar to the electrical wire database, and provides the following information:
 * Part Number
 * Type: (singlemode or multimode)
 * Core outer diameter
@@ -63,7 +63,17 @@ Similar to the electrical wire database, the optical wire database is used to re
 * Weight/Length
 * Tensile Strength
 
+Additionally, the values for core/cladding outer diameter do _not_ need to be set for singlemode fiber entries, as they follow a standard and are determined internally by the system. 
+
+The unit for each column is added above the column, and this is used by the system to convert the unit given by the database entry to the specified defaults within the system. 
+
 ### Adding Wire Databases
+
+Currently, there are two wire databases within the system. One optical, corresponding to Linden Photonic's RadHard 2023 optical fiber catalog, and Teledyne's 2023 High Voltage FEP wire catalog. Additionally, there are template databases for both Wire and Optical Fiber database formats included in the databases folder within the code for the tool. 
+
+Each Wire or Optical database needs to follow the format specified by the tempates, and may have any name as long as it ends with: "_WireDB.csv" or "_OpticalDB.csv" and does not include any other underscores. The names represent the designator for Wire or Optical fiber databases respectively. 
+
+These .csv files must be included in the search path for the DatabaseControl object (the file's own location by default) to be processed into databases for use. 
 
 ## Using the DatabaseControl object
 
@@ -85,14 +95,45 @@ This databases object then provides all of the databases and helper functions to
 
 ### Accessing Databases
 
+Once loaded into the system, each database is loaded into one of three areas. 
+
+The material database is loaded into the material_db member function, and the wire/optical fiber databases are each loaded into their own dictionary with a key matching the database name (the filename without the _WireDB.csv or _OpticalDB.csv endings). The database is stored as the value in the form of a pandas DataFrame. For example, the Teledyne-HV-FEP-2023 wire database and LindenPhotonics-RadHard-2023 database can be accessed with the following code:
+
+```
+databases = DatabaseControl()
+
+foData = databases.optical_db_dict["LindenPhotonics-RadHard-2023"]
+wireData = databases.wire_db_dict["Teledyne-HV-FEP-2023"]
+```
+
 ### Getting Material Properties
 
-Within the DatabaseControl class, a helper function can be used to get
+Generally, the material database access is done internally by anything that needs it. However a pair of helper functions used by the system allow the user to access materials and their properties:
+
+`get_material_entry("material name")` can be used to return a DataFrame of the entry, and the `get_material_property(materialEntry, "property")` function can be used to cleanly extract a specific value from that entry. 
+
 
 ### Getting Wire Entries
 
-# Adding Wire Databases
+Once the database has been loaded (using the database dictionary from the DatabaseControl object), entries can be searched using the built in search entry function. This function takes in a database object (DataFrame) and a dictionary of key-value pairs. It finds any entries that have matches to all of the values within the aforementioned dictionary. The keys of the dictionary correspond to the column name, and the value is the value expected from that column.
+
+An example of this process, used to select a wire and optical fiber by their respective part numbers is shown below:
+
+```
+foData = databases.optical_db_dict["LindenPhotonics-RadHard-2023"]
+wireData = databases.wire_db_dict["Teledyne-HV-FEP-2023"]
+
+optQueryDict = {"Part #" : "LINDEN-SPE-7209"}
+wireQueryDict = {"Part #" : "178-9560"}
+
+foEntry = searchEntry(foData, optQueryDict)
+wireEntry = searchEntry(wireData, wireQueryDict)
+```
+
+This function will return a DataFrame composed of any and all entries that have column/value pairs matching what is passed, and may contain more than one entry. 
 
 # Using Databases at different paths
+
+
 
 # Conversion Overview
