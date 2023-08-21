@@ -131,9 +131,3 @@ wireEntry = searchEntry(wireData, wireQueryDict)
 ```
 
 This function will return a DataFrame composed of any and all entries that have column/value pairs matching what is passed, and may contain more than one entry. 
-
-# Using Databases at different paths
-
-
-
-# Conversion Overview
