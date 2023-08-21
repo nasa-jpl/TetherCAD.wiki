@@ -31,7 +31,9 @@ Materials can be added by simply modifying the existing .csv file. Simply fill i
 
 ## Wire Databases
 
-The second of the two types of databases built into the system is the Wire database. This database has two subtypes: electrical and optical. 
+The second of the two types of databases built into the system is the Wire database. This database has two subtypes: electrical and optical. Each wire database is designed to correspond to a single catalog portion from a vendor.  
+
+A note from the time of writing: using the provided weight/length and tensile strength fields for electrical and optical wires has not yet been integrated into the system. 
 
 ### Electrical Wire Database
 
@@ -47,9 +49,19 @@ The electrical Wire database is used to record vendor-provided specs for electri
 * Weight/length
 * Voltage Rating (DC)
 
-The unit for each column is added above the column, and this is used by the system to convert the unit from the 
+The unit for each column is added above the column, and this is used by the system to convert the unit given by the database entry to the specified defaults within the system. 
 
 ### Optical Wire Database
+
+Similar to the electrical wire database, the optical wire database is used to record vendor-provided specs for optical fibers. Its format is similar to the electrical wire database, with the unit specified for each column, and provides the following information:
+* Part Number
+* Type: (singlemode or multimode)
+* Core outer diameter
+* Cladding outer diameter
+* Jacket outer diameter
+* Jacket Material
+* Weight/Length
+* Tensile Strength
 
 ### Adding Wire Databases
 
