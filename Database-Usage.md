@@ -8,6 +8,7 @@ There are two types of databases built into the system. The first is a material 
 
 * Density
 * Ultimate Tensile Strength
+* Yield Stress
 * Elastic Modulus
 * Min and Max Operating Temperatures
 * Dielectric Strength
