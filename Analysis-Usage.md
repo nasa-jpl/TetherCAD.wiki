@@ -81,8 +81,16 @@ hundred_m_tether.illustrate(figdim=5)
 ![Screenshot 2023-08-22 at 7 41 00 PM](https://github.jpl.nasa.gov/storage/user/10303/files/bfcb15ed-a0ce-44d6-8ff2-0e4ead97fce1)
 
 
-
-
-
-
 # Spooling Analysis
+
+There are five spooling analyses within the SpoolAnalysis module. These analyses determine the capacity of a tether design on a spool with given dimension, or determine the outer diameter/width of a spool necessary to fit a given tether while constraining either the width or outer diameter. Each analysis is listed below:
+
+* Squarepack Spool Capacity: Determines the length of a passed tether that can fit on the spool by approximating perfect level winding by stacking squares.
+* Helixpack Spool Capacity: Determines the length of a passed tether that can fit on the spool by approximating the the tether as a helix by stacking hexagons.
+* Average Margined Spool Capacity: Determines the length of a passed tether that can fit on the spool by averaging the Square and Helix Pack spool capacities. Returns the margined capacity if desired. 
+* Determine Spool Width: Increases the width of a spool until the passed tether fits, given outer and inner diameters.
+* Determine Spool OD: Increases the outer diameter of a spool until the passed tether first, given width and inner diameter. 
+
+## Spool Representation
+
+Spools generally have three dimensions, but there is a variety of nomenclature for these dimensions. TetherCAD uses the following names for the dimensions of a spool:
