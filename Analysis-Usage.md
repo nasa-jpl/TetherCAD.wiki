@@ -94,3 +94,12 @@ There are five spooling analyses within the SpoolAnalysis module. These analyses
 ## Spool Representation
 
 Spools generally have three dimensions, but there is a variety of nomenclature for these dimensions. TetherCAD uses the following names for the dimensions of a spool:
+
+* Inner Diameter (ID), the diameter of the dimension the innermost layer of tether is wrapped around. Often referred to as the "barrel" of the spool. 
+* Outer Diameter (OD), the diameter of the large sides of the spool. Often referred to as the flange of the spool.
+* Width, the distance between the inside of the flanges. Often referred to as the traverse of the spool. 
+
+An illustration is provided for clarity:
+
+![SpoolRepresentation](https://github.jpl.nasa.gov/storage/user/10303/files/c097a08e-7ea4-4a70-8ea6-fea15a164359)
+
