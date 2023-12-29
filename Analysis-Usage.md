@@ -13,9 +13,9 @@ Currently, the power analysis only consists of a DC power analysis. Given a teth
 
 It requires the user to identify the send and return wires for the tether, by passing the layer paths of the desired wires in a pair of lists. The paths of available wires within a design can be found using the RoundTetherDesign.findWires() function. 
 
-The analysis attempts to find a solution by incrementally increasing the source current until the power (after subtracting tether losses) is greater than or equal to the desired. Both the current step size, and the number of allowed iterations of the analysis are configurable. If the voltage drop across the tether is ever greater than or equal to the source voltage, the analysis fails as no solution with the given design or configuration can be found. 
+The analysis attempts to find a solution by formulating a quadratic equation using the total equivalent resistance of the tether, input voltage, desired output power as coefficients for a variable representing current: (R_eq * i^2 - V_in * i + P_out) = 0. An off the shelf solver is used to find the roots of this equation, and any real results represents a valid input current. Generally, two solutions will be returned. The first is a more stable solution, as increasing the current further results in a positive change, which is more efficient. The second is a less stable solution, as increasing the current further results in a negative change, and is much less efficient. 
 
-The analysis returns the efficiency, expressed as a percentage, of the tether design. Additionally, the analysis prints more specific information when the print results argument it set to true, and per-conductor information when the verbose flag is set to true. 
+The analysis returns the efficiency expressed as a percentage for each solution of the tether design's power transmission. Additionally, the analysis prints more specific information when the print results argument it set to true, and per-conductor information when the verbose flag is set to true. 
 
 ## DC Power Transmission Example
 
@@ -57,7 +57,7 @@ wireList = [wire, fo, wire, wire, fo, wire]
 ### Build Layer Tree ###
 core = Layer("fep", "FEP Core", 0.5)
 memLayer = Layer("fep", "Members", 1, innerLayer=core, memberList=wireList, helixAngle=65)
-strength = Layer("vectran_Kuraray_HT", "strength", 0.3, innerLayer=memLayer)
+strength = Layer("vectran_kuraray_ht", "strength", 0.3, innerLayer=memLayer)
 abrasion = Layer("fep", "abrasion", 0.25, innerLayer=strength, color="olivedrab")
 
 ### Create tether design using the layer tree, and set the length to 100m ###
