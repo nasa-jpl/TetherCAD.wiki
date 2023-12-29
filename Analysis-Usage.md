@@ -5,13 +5,13 @@ This page demonstrates key points of using the analyses within the tools. These 
 * Spooling Analyses
 * Strength Analyses
 
-Each of these analyses takes a RoundTetherDesign object and some additional information as an input and informs on the operation of the tether design. This page serves to demonstrate the operation of the main analyses within the 
+Each of these analyses takes a RoundTetherDesign object and some additional information as an input and informs on the operation of the tether design.
 
 # Power Analyses
 
 Currently, the power analysis only consists of a DC power analysis. Given a tether design, source voltage, desired power transmission, and a list of send/return paths, this analysis calculates the efficiency of the tether to deliver the desired power.
 
-It requires the user to identify the send and return wires for the tether, by passing the layer paths of the desired wires in a pair of lists. The paths of available wires within a design can be found using the RoundTetetherDesign.findWires() function. 
+It requires the user to identify the send and return wires for the tether, by passing the layer paths of the desired wires in a pair of lists. The paths of available wires within a design can be found using the RoundTetherDesign.findWires() function. 
 
 The analysis attempts to find a solution by incrementally increasing the source current until the power (after subtracting tether losses) is greater than or equal to the desired. Both the current step size, and the number of allowed iterations of the analysis are configurable. If the voltage drop across the tether is ever greater than or equal to the source voltage, the analysis fails as no solution with the given design or configuration can be found. 
 
