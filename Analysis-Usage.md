@@ -76,7 +76,7 @@ hundred_m_tether.illustrate(figdim=5)
 ```
 
 ### Output:
-![Screenshot 2023-08-22 at 7 39 20 PM](https://github.jpl.nasa.gov/storage/user/10303/files/f9f9ebe7-8dfa-4c3a-9ba7-a68fb88db25c)
+<img width="374" alt="Screenshot 2023-12-29 at 4 07 20 PM" src="https://github.jpl.nasa.gov/storage/user/10303/files/983ef80b-e080-44ac-acd9-4871c7e37a28">
 
 ![Screenshot 2023-08-22 at 7 41 00 PM](https://github.jpl.nasa.gov/storage/user/10303/files/bfcb15ed-a0ce-44d6-8ff2-0e4ead97fce1)
 
