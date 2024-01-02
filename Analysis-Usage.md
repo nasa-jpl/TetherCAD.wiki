@@ -1,9 +1,13 @@
 # Overview
 
 This page demonstrates key points of using the analyses within the tools. These analyses fall into several categories:
-* Power Analyses
-* Spooling Analyses
-* Strength Analyses
+* Geometry-Informed Characteristics
+* Electrical Characteristics
+* Power Analysis
+* Communications Analysis
+* Spooling Estimations
+
+
 
 Each of these analyses takes a RoundTetherDesign object and some additional information as an input and informs on the operation of the tether design.
 
