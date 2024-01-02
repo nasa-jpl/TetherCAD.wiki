@@ -56,7 +56,7 @@ wire = Wire.from_entry(someEntry)
 
 ### RoundTetherDesign Class
 
-The RoundTetherDesign class represents the overall tether design. It takes a completed tree of Layer and Wire objects, performs some housekeeping, and couples it with context about the tether, such as its length. It provides information beyond the cross sectional design to analyses.
+The RoundTetherDesign class represents the overall tether design. It takes a completed tree of Layer and Wire objects, performs some housekeeping, and couples it with context about the tether, such as its length. It provides information beyond the cross sectional design to analyses, and performs the geometry-specific analyses such as estimating the mass, minimum bend radius, and placing upper/lower bounds on tensile strength. 
 
 A RoundTetherDesign object has three basic arguments:
 * name: The name of the tether.
