@@ -4,12 +4,18 @@ This page demonstrates key points of using the analyses within the tools. These 
 * Geometry-Informed Characteristics
 * Electrical Characteristics
 * Power Analysis
-* Communications Analysis
+* Communications Characteristics
 * Spooling Estimations
 
+The geometry-informed characteristics are included into the RoundTetherDesign object, since they directly rely on the tether's construction to be calculated. It consists of the mass estimation/breakdown, estimation of yield strength bounds, and rules of thumb used to estimate the tether's minimum bend radius. 
 
+The other analyses take a RoundTetherDesign object and some additional information as an input and informs on the operation of the tether design in terms of its electrical/comms characteristics, power transmission ability, and spooling estimations. 
 
-Each of these analyses takes a RoundTetherDesign object and some additional information as an input and informs on the operation of the tether design.
+# Geometry-Informed Characteristics
+
+# Electrical Characteristics
+
+# Communications Characteristics
 
 # Power Analyses
 
@@ -17,7 +23,7 @@ Currently, the power analysis only consists of a DC power analysis. Given a teth
 
 It requires the user to identify the send and return wires for the tether, by passing the layer paths of the desired wires in a pair of lists. The paths of available wires within a design can be found using the RoundTetherDesign.findWires() function. 
 
-The analysis attempts to find a solution by formulating a quadratic equation using the total equivalent resistance of the tether, input voltage, desired output power as coefficients for a variable representing current: (R_eq * i^2 - V_in * i + P_out) = 0. An off the shelf solver is used to find the roots of this equation, and any real results represents a valid input current. Generally, two solutions will be returned. The first is a more stable solution, as increasing the current further results in a positive change, which is more efficient. The second is a less stable solution, as increasing the current further results in a negative change, and is much less efficient. 
+The analysis attempts to find a solution by formulating a quadratic equation using the total equivalent resistance of the tether, input voltage, desired output power as coefficients for a variable representing current: ($$R_eq * i^2 - V_in * i + P_out$$) = 0. An off the shelf solver is used to find the roots of this equation, and any real results represents a valid input current. Generally, two solutions will be returned. The first is a more stable solution, as increasing the current further results in a positive change, which is more efficient. The second is a less stable solution, as increasing the current further results in a negative change, and is much less efficient. 
 
 The analysis returns the efficiency expressed as a percentage for each solution of the tether design's power transmission. Additionally, the analysis prints more specific information when the print results argument it set to true, and per-conductor information when the verbose flag is set to true. 
 
