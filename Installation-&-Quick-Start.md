@@ -98,3 +98,9 @@ As of writing there are three test files:
 * test_analyses.py
 * test_databases.py
 * test_tether_design.py
+
+The first file tests the set of analysis functions, verifying that the results look correct. 
+
+The second tests that the database system is functioning properly, performing the correct conversions and pulling correct database values. 
+
+The final tests the geometry system, ensuring that the tether is being correctly constructed and errors are correctly identified. 
