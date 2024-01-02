@@ -39,7 +39,8 @@ tether.tetherDetails()
 
 ![image](https://github.jpl.nasa.gov/storage/user/10303/files/aec29926-7b1d-4345-9cf6-d9e9554fd085)
 
-![Screenshot 2023-08-09 at 4 39 27 PM](https://github.jpl.nasa.gov/storage/user/10303/files/3e72ec52-3462-471a-98e1-f07c554145d2)
+<img width="584" alt="Screenshot 2024-01-02 at 10 01 39 AM" src="https://github.jpl.nasa.gov/storage/user/10303/files/8d061b85-705a-481d-a447-989b44b22306">
+
 
 
 ### Explanation:
