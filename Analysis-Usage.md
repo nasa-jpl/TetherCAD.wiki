@@ -13,6 +13,10 @@ The other analyses take a RoundTetherDesign object and some additional informati
 
 # Geometry-Informed Characteristics
 
+The geometry informed characteristics encompass the analyses that rely on the tether's construction to be calculate. Each is its own standalone function that can be used to provide more information, but the high-level results can also be viewed using the `RoundTetherDesign.tetherDetails()` function. 
+
+
+
 # Electrical Characteristics
 
 # Communications Characteristics
