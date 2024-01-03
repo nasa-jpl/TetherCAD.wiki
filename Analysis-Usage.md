@@ -15,6 +15,42 @@ The other analyses take a RoundTetherDesign object and some additional informati
 
 The geometry informed characteristics encompass the analyses that rely on the tether's construction to be calculate. Each is its own standalone function that can be used to provide more information, but the high-level results can also be viewed using the `RoundTetherDesign.tetherDetails()` function. 
 
+## Mass
+
+The RoundTetherDesign class has a `calculateMass()` function which traverses the tree layer by layer and calculates the mass from the layer's volume and density of its material. This function is run on construction of the RoundTetherDesign object, but can also be run standalone for more information. 
+
+This function has only two, optional, arguments:
+* breakdown: Toggles returning a matrix of layer specific mass information for the tether. Defaults to False.
+* verbose: Prints the aforementioned matrix in a more human-readable format. Defaults to false. 
+
+An example of calculating the mass information for a given tether design with an abbreviated output (which can get  quite long) is shown below using the same tether design from the Quick Start page:
+
+### Code:
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# Calculate mass & 
+mass = tether.calculateMass(breakdown=False, verbose=True)
+```
+
+### Output (Abbreviated)
+![Screenshot 2024-01-03 at 5 40 45 PM](https://github.jpl.nasa.gov/storage/user/10303/files/95b360df-a592-4126-992c-0f008b8f8b07)
 
 
 # Electrical Characteristics
