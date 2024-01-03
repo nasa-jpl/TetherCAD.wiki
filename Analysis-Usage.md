@@ -54,11 +54,13 @@ mass = tether.calculateMass(breakdown=False, verbose=True)
 
 ## Strength
 
-The strength analysis within the tools is split into two different analyses which define estimates for the upper and lower bounds on the tether's strength, expressed in newtons. 
+The strength analysis within the tools is split into two different analyses which define estimates for the upper and lower bounds on the tether's strength, expressed in newtons. Both analyses, `unhelixStrength()` and `straightRunStrength()` are run automatically when creating a RoundTetherDesign object and correspond to its `strengthUpperBound` and `strengthLowerBound` members respectively.
 
 The upper bound estimate is the `RoundTetherDesign.unhelixStrength()` function, which calculates the breaking force from the yield stress/strain when helixed layers would see load only after the tether has stretched some amount. This analysis has two arguments:
 * output: Whether to print the analysis results in addition to returning the value. Defaults to True.
 * verbose: Whether to include a per-layer breakdown on strength contribution when output is True. Defaults to False. 
+
+### 
 
 # Electrical Characteristics
 
