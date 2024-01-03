@@ -60,7 +60,7 @@ The upper bound estimate is the `RoundTetherDesign.unhelixStrength()` function, 
 * output: Whether to print the analysis results in addition to returning the value. Defaults to True.
 * verbose: Whether to include a per-layer breakdown on strength contribution when output is True. Defaults to False. 
 
-### 
+An example of 
 
 # Electrical Characteristics
 
