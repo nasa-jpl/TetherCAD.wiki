@@ -127,8 +127,19 @@ strengthLowerBound = tether.straightRunStrength(output=True, verbose=True)
 #### Output (abbreviated)
 ![Screenshot 2024-01-04 at 4 20 06 PM](https://github.jpl.nasa.gov/storage/user/10303/files/6f6c442e-26b5-414b-bfc5-6bf83129d745)
 
-
 # Electrical Characteristics
+
+The electrical characteristic analyses are a set of sub analyses (used by the power transmission analyses) that inform on the electrical characteristics of electrical `Wire`s contained within a tether design. They consist of the following two functions:
+* `calculate_wire_resistance()`: Calculates the resistance of a single wire, adjusting for temperature
+* `calculate_equivalent_resistance()`: Calculates the equivalent resistance of parallel wires in a passed list
+ 
+## Single-Wire Resistance
+
+Residing in the `PowerAnalysis.py` file, the `calculate_wire_resistance()` function calculates the resistance of a single `Wire` object within the tool, adjusting for temperature. It takes two arguments:
+* wire: The Wire object to use (must be an electrical wire).
+* temp: The temperature of the wire in celcius.
+
+
 
 # Communications Characteristics
 
