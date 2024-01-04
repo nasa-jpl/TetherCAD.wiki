@@ -64,7 +64,7 @@ The upper bound estimate is the `RoundTetherDesign.unhelixStrength()` function, 
 
 An example of the `unhelixStrength` analysis can be seen below using the example tether design from the quick start section:
 
-### Unhelix Strength Code:
+#### Code:
 
 ```
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
@@ -89,10 +89,10 @@ tether = RoundTetherDesign("Example", abrasionLayer, 100)
 strengthUpperBound = tether.unhelixStrength(output=True, verbose=True)
 ```
 
-### Unhelix Strength Output: 
+#### Output: 
 ![Screenshot 2024-01-03 at 6 41 20 PM](https://github.jpl.nasa.gov/storage/user/10303/files/686821cc-9a2f-4faa-8cdd-c58adcc629a9)
 
-### Straight Run Strength Overview
+### Straight Run Strength
 
 The lower bound estimate of a tether's strength is provided by the `RoundTetherDesign.straightRunStrength()` function. This analysis assumes that all layers in a construction see load immediately, without accounting for helixed members. Like the `unhelixStrength()` function this has two optional arguments:
 * output: Whether to print the analysis results in addition to returning the value. Defaults to True.
@@ -100,7 +100,7 @@ The lower bound estimate of a tether's strength is provided by the `RoundTetherD
 
 An example of the `straightRunStrength` analysis can be seen below using the example tether design from the quick start section:
 
-### Straight Run Strength Code
+#### Code
 ```
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
@@ -124,7 +124,7 @@ tether = RoundTetherDesign("Example", abrasionLayer, 100)
 strengthUpperBound = tether.straightRunStrength(output=True, verbose=True)
 ```
 
-### Straight Run Strength Output (abbreviated)
+#### Output (abbreviated)
 ![Screenshot 2024-01-04 at 4 20 06 PM](https://github.jpl.nasa.gov/storage/user/10303/files/6f6c442e-26b5-414b-bfc5-6bf83129d745)
 
 
