@@ -56,7 +56,7 @@ mass = tether.calculateMass(breakdown=False, verbose=True)
 
 The strength analysis within the tools is split into two different analyses which define estimates for the upper and lower bounds on the tether's strength, expressed in newtons. Both analyses, `unhelixStrength()` and `straightRunStrength()` are run automatically when creating a RoundTetherDesign object and correspond to its `strengthUpperBound` and `strengthLowerBound` members respectively.
 
-### Unhelix Strength Overview
+### Unhelix Strength
 
 The upper bound estimate is the `RoundTetherDesign.unhelixStrength()` function, which calculates the breaking force from the yield stress/strain assuming helixed layers would see load only after the tether has stretched some amount. Layers only contribute if their length  is less than or equal to the first yield strain reach by the materials. This analysis has two arguments:
 * output: Whether to print the analysis results in addition to returning the value. Defaults to True.
@@ -120,8 +120,8 @@ abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
 # Pass to a tether design object
 tether = RoundTetherDesign("Example", abrasionLayer, 100)
 
-# Calculate unhelix strength
-strengthUpperBound = tether.straightRunStrength(output=True, verbose=True)
+# Calculate straight-run strength
+strengthLowerBound = tether.straightRunStrength(output=True, verbose=True)
 ```
 
 #### Output (abbreviated)
