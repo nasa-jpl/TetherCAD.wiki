@@ -293,6 +293,8 @@ An RLCG transmission line is used to model the tether for future use in communic
 * It is assumed that the dielectric/magnetic characteristics of material between two wires matches the insulation material of the two wires. 
 * For communications, only a pair of wires may be used.
 
+The resistive portion of the RLCG model is frequency dependent, using an AC resistance analysis specified in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight. specifically the RAC - TED - ML approach from page 31. The inductance, capacitance, and conductance portions are asymptotic and calculated using equations from "_Analysis of Multiconductor Transmission Lines_" by Clayton R. Paul. The specific pages/equations used are specified by comments at each function in `CommAnalysis.py`.
+
 # Spooling Analysis
 
 There are five spooling analyses within the SpoolAnalysis module. These analyses determine the capacity of a tether design on a spool with given dimension, or determine the outer diameter/width of a spool necessary to fit a given tether while constraining either the width or outer diameter. Each analysis is listed below:
