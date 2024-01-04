@@ -25,7 +25,7 @@ This function has only two, optional, arguments:
 
 An example of calculating the mass information for a given tether design with an abbreviated output (which can get  quite long) is shown below using the same tether design from the Quick Start page:
 
-### Code:
+### Code
 ```
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
@@ -64,7 +64,7 @@ The upper bound estimate is the `RoundTetherDesign.unhelixStrength()` function, 
 
 An example of the `unhelixStrength` analysis can be seen below using the example tether design from the quick start section:
 
-#### Code:
+#### Code
 
 ```
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
@@ -89,7 +89,7 @@ tether = RoundTetherDesign("Example", abrasionLayer, 100)
 strengthUpperBound = tether.unhelixStrength(output=True, verbose=True)
 ```
 
-#### Output: 
+#### Output 
 ![Screenshot 2024-01-03 at 6 41 20 PM](https://github.jpl.nasa.gov/storage/user/10303/files/686821cc-9a2f-4faa-8cdd-c58adcc629a9)
 
 ### Straight Run Strength
@@ -225,8 +225,7 @@ The analysis returns the efficiency expressed as a percentage for each solution 
 
 Here is an example of defining a 100m tether using vendor data, and then running the DC power transmission analysis.
 
-### Code:
-
+### Code
 ```
 from tethercad.databases.DatabaseControl import DatabaseControl, searchEntry, build_multiplier
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
@@ -279,12 +278,20 @@ efficiency = dc_power_transmission_analysis(hundred_m_tether, 240, 1000, send_na
 hundred_m_tether.illustrate(figdim=5)
 ```
 
-### Output:
+### Output
 <img width="374" alt="Screenshot 2023-12-29 at 4 07 20 PM" src="https://github.jpl.nasa.gov/storage/user/10303/files/983ef80b-e080-44ac-acd9-4871c7e37a28">
 
 ![Screenshot 2023-08-22 at 7 41 00 PM](https://github.jpl.nasa.gov/storage/user/10303/files/bfcb15ed-a0ce-44d6-8ff2-0e4ead97fce1)
 
 # Communication Characteristics
+
+In addition to electrical characteristics, a number of functions exist to provide useful information for communication/frequency dependent behavior of the tether design. These are the beginning portion of a larger effort to provide analyses informing on AC power transmission and data rate estimates for wires in a given tether design, however these analyses are not yet complete or verified and are not included as a result. 
+
+## RLCG Transmission Line Model
+An RLCG transmission line is used to model the tether for future use in communications/AC power analyses. In order to simplify this model however, the following assumptions are made for the model:
+* Wires used are identical, mixing of different wire sizes/materials is not allowed.
+* It is assumed that the dielectric/magnetic characteristics of material between two wires matches the insulation material of the two wires. 
+* For communications, only a pair of wires may be used.
 
 # Spooling Analysis
 
