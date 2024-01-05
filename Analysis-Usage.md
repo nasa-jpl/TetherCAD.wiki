@@ -129,7 +129,46 @@ strengthLowerBound = tether.straightRunStrength(output=True, verbose=True)
 
 ## Minimum Bend Radius
 
-TODO
+The `RoundTetherDesign` class has a function called `calculateMinBendRadius()` which estimates the minimum bending radius for a given tether design based on rules of thumb from vendors and the fiber optic association. There are three guidelines used within TetherCAD:
+* The MBR should be no smaller than 8 times the overall tether diameter. 
+* The MBR should be no smaller than 12 times the diameter of the largest electrical wire.
+* The MBR should be no smaller than 20 times the diameter of the largest fiber optic wire. 
+
+These guidelines are adapted from the following sources:
+[Fiber Optic Association](https://www.thefoa.org/tech/ref/install/bend_radius.html#:~:text=The%20normal%20recommendation%20for%20fiber,10%20times%20the%20cable%20diameter)
+[CMA Cable (NO LONGER EXISTS, FIND NEW SOURCE!)](https://www.cmacable.com/wp-content/uploads/2019/03/190328-calc-min-bend-radius-conductive-cables.pdf)
+
+The `calculateMinBendRadius()` function calculates each of these guidelines and returns the greatest as the minimum bend radius of the tether. This information is calculated on the creation of a `RoundTetherDesign` object and is printed with the `tetherDetails()` function, but can also be run standalone:
+
+### Code
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# Calculate minimum bend radius 
+minBend = tether.calculateMinBendRadius()
+print("Min Bend Radius: %f mm" % minBend)
+```
+
+### Output
+![Screenshot 2024-01-05 at 5 08 12 PM](https://github.jpl.nasa.gov/storage/user/10303/files/9c9a5ab8-c196-4aae-8667-18a34c4c6a8c)
+
+
 
 # Electrical Characteristics
 
