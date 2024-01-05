@@ -127,6 +127,10 @@ strengthLowerBound = tether.straightRunStrength(output=True, verbose=True)
 #### Output (abbreviated)
 ![Screenshot 2024-01-04 at 4 20 06 PM](https://github.jpl.nasa.gov/storage/user/10303/files/6f6c442e-26b5-414b-bfc5-6bf83129d745)
 
+## Minimum Bend Radius
+
+TODO
+
 # Electrical Characteristics
 
 The electrical characteristic analyses are a set of sub analyses (used by the power transmission analyses) that inform on the electrical characteristics of electrical `Wire`s contained within a tether design. They consist of the following two functions:
@@ -163,7 +167,7 @@ abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
 # Pass to a tether design object
 tether = RoundTetherDesign("Example", abrasionLayer, 100)
 
-# Calculate unhelix strength
+# Calculate single wire resistance
 singleWireResistance = calculate_wire_resistance(tether.getLayerAtPath("L3M1L1"), 30)
 print("Resistance: %f ohms" % singleWireResistance)
 ```
@@ -203,7 +207,7 @@ tether = RoundTetherDesign("Example", abrasionLayer, 100)
 # List of wires to use
 wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
 
-# Calculate unhelix strength
+# Calculate equivalent resistance
 equivalentResistance = calculate_equivalent_resistance(wireList, 30)
 print("Resistance: %f ohms" % equivalentResistance)
 ```
@@ -301,7 +305,56 @@ There are five analyses currently provided by `CommAnalysis.py`: one AC resistan
 
 ## AC Resistance
 
-The AC resistance analysis uses the RAD - TED - MC approach previously mentioned to estimate the resistance due to the skin effect at a given frequency. It calculates the AC resistance factor, $\Xi = R_{ac} // R_{dc}$ 
+The AC resistance analysis uses the RAD - TED - MC approach previously mentioned to estimate the resistance of a wire path due to the skin effect at a given frequency. It calculates the AC resistance factor, $\Xi = R_{ac} / R_{dc}$, which is used along with the DC resistance of the wire to find the AC resistance. Equations used to calculate $\Xi$ can be found on page 31 of "_Practical continuous functions for the internal impedance of solid cylindrical conductors_".
+
+The AC resistance calculation takes in four arguments:
+* Send wire: the wire object (electrical) used as a send path.
+* Return wire: the wire object (electrical) used as a return path.
+* Frequency: the frequency of the frequency of the signal in Hz. 
+* Temperature: the temperature of the wires in celsius. 
+
+An example calculating the AC resistance for a send/return path and its output are shown below:
+
+### Code
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tethercad.calculation_libraries.CommAnalysis import ac_resistance
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# List of wires to use
+wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
+
+# Calculate AC resistance at 1kHz
+acResistance = ac_resistance(wireList[0], wireList[1], 1e6, 30)
+print("Resistance: %f ohms" % acResistance)
+```
+
+### Output
+![Screenshot 2024-01-05 at 4 55 05 PM](https://github.jpl.nasa.gov/storage/user/10303/files/41823476-5988-4702-a212-6dad74c2846a)
+
+## Resistance Parameter
+
+## Inductance Parameter
+
+## Capacitance Parameter
+
+## Conductance Parameter
+
 
 # Spooling Analysis
 
