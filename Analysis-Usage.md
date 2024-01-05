@@ -291,9 +291,17 @@ In addition to electrical characteristics, a number of functions exist to provid
 An RLCG transmission line is used to model the tether for future use in communications/AC power analyses. In order to simplify this model however, the following assumptions are made for the model:
 * Wires used are identical, mixing of different wire sizes/materials is not allowed.
 * It is assumed that the dielectric/magnetic characteristics of material between two wires matches the insulation material of the two wires. 
-* For communications, only a pair of wires may be used.
+* For communications, only a pair of wires may be used, other wires are not considered as part of the model.
 
-The resistive portion of the RLCG model is frequency dependent, using an AC resistance analysis specified in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight. specifically the RAC - TED - ML approach from page 31. The inductance, capacitance, and conductance portions are asymptotic and calculated using equations from "_Analysis of Multiconductor Transmission Lines_" by Clayton R. Paul. The specific pages/equations used are specified by comments at each function in `CommAnalysis.py`.
+The resistive portion of the RLCG model is frequency dependent, using an AC resistance analysis specified in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, specifically the RAC - TED - ML approach from page 31. It also uses equations from "_Transmission Lines and Lumped Circuits_" by Giovanni Miano and Antonio Maffucci.
+
+The inductance, capacitance, and conductance portions are asymptotic and calculated using equations from "_Analysis of Multiconductor Transmission Lines_" by Clayton R. Paul. The specific pages/equations used are specified by comments at each function in `CommAnalysis.py`.
+
+There are five analyses currently provided by `CommAnalysis.py`: one AC resistance calculation and the calculations of the four parameters as part of the RLCG model. 
+
+## AC Resistance
+
+The AC resistance analysis uses the RAD - TED - MC approach previously mentioned to estimate the resistance due to the skin effect at a given frequency. It calculates the AC resistance factor, $\Xi = R_{ac} // R_{dc}$ 
 
 # Spooling Analysis
 
