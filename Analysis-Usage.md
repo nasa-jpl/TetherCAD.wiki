@@ -331,10 +331,14 @@ hundred_m_tether.illustrate(figdim=5)
 In addition to electrical characteristics, a number of functions exist to provide useful information for communication/frequency dependent behavior of the tether design. These are the beginning portion of a larger effort to provide analyses informing on AC power transmission and data rate estimates for wires in a given tether design, however these analyses are not yet complete or verified and are not included as a result. 
 
 ## RLCG Transmission Line Model
-An RLCG transmission line is used to model the tether for future use in communications/AC power analyses. In order to simplify this model however, the following assumptions are made for the model:
+An RLCG transmission line is used to model the tether for future use in communications/AC power analyses. In order to simplify this model however, the following assumptions are made:
 * Wires used are identical, mixing of different wire sizes/materials is not allowed.
 * It is assumed that the dielectric/magnetic characteristics of material between two wires matches the insulation material of the two wires. 
 * For communications, only a pair of wires may be used, other wires are not considered as part of the model.
+
+A depiction of this model can be seen in the following figure (Credit Mathworks, https://www.mathworks.com/help/simrf/ref/rlcgtransmissionline.html):
+![image](https://github.jpl.nasa.gov/storage/user/10303/files/fb6b6e6f-089c-44e2-aaed-ad9230bf6a28 "RLCG Model Depiction")
+
 
 The resistive portion of the RLCG model is frequency dependent, using an AC resistance analysis specified in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, specifically the RAC - TED - ML approach from page 31. It also uses equations from "_Transmission Lines and Lumped Circuits_" by Giovanni Miano and Antonio Maffucci.
 
@@ -388,7 +392,50 @@ print("Resistance: %f ohms" % acResistance)
 
 ## Resistance Parameter
 
+The resistance parameter analysis uses the AC resistance analysis and combines it with equations for the impedance and surface inductance to calculate the per-unit-length impedance of a tether design in Ohm/m. Equations 5.42 and 5.44 for the surface inductance and surface impedance can be found on pages 196 and 197 of "_Transmission Lines and Lumped Circuits_" by Giovanni Miano and Antonio Maffucci. The function `resistance_parameter()` can be found in `CommAnalysis.py` and takes the following arguments:
+* send_wire: A Wire object (electrical) within a tether design to act as the send path.
+* return_wire: A Wire object (electrical) within a tether design to act as the return path.
+* frequency: The frequency of the signal in Hz.
+* temperature: The temperature of the wires in celsius. 
+
+An example calculating the per-unit-length impedance for a tether design is shown below:
+
+### Code
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tethercad.calculation_libraries.CommAnalysis import resistance_parameter
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# List of wires to use
+wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
+
+# Calculate unit length impedance 
+imped = resistance_parameter(wireList[0], wireList[1], 1e3, 30)
+print("Impedance: {} ohm/m".format(imped))
+```
+
+### Output
+![Screenshot 2024-01-08 at 6 26 27 PM](https://github.jpl.nasa.gov/storage/user/10303/files/86ba3b77-f641-4ffe-8ce8-99783daae0e2)
+
+
 ## Inductance Parameter
+
+The inductance parameter analysis uses the 
 
 ## Capacitance Parameter
 
