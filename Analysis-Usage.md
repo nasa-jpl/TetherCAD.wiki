@@ -565,7 +565,7 @@ print("Conductance: {} S/m".format(conductance))
 
 There are five spooling analyses within the SpoolAnalysis module. These analyses determine the capacity of a tether design on a spool with given dimension, or determine the outer diameter/width of a spool necessary to fit a given tether while constraining either the width or outer diameter. Each analysis is listed below:
 
-* Squarepack Spool Capacity: Determines the length of a passed tether that can fit on the spool by approximating perfect level winding by stacking squares.
+* Squarepack Spool Capacity: Determines the length of a passed tether that can fit on the spool by approximating perfect level winding.
 * Helixpack Spool Capacity: Determines the length of a passed tether that can fit on the spool by approximating the the tether as a helix by stacking hexagons.
 * Average Margined Spool Capacity: Determines the length of a passed tether that can fit on the spool by averaging the Square and Helix Pack spool capacities. Returns the margined capacity if desired. 
 * Determine Spool Width: Increases the width of a spool until the passed tether fits, given outer and inner diameters.
@@ -582,4 +582,8 @@ Spools generally have three dimensions, but there is a variety of nomenclature f
 An illustration is provided for clarity:
 
 ![SpoolRepresentation](https://github.jpl.nasa.gov/storage/user/10303/files/c097a08e-7ea4-4a70-8ea6-fea15a164359)
+
+## Spool Capacity Analysis
+
+There are three separate methods within the tools to estimate the capacity of a spool: squarepack
 
