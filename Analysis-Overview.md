@@ -1,5 +1,3 @@
-# Overview
-
 This page demonstrates key points of using the analyses within the tools. These analyses fall into several categories:
 * [Geometry-Informed Analyses](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Geometry-Informed-Analyses)
 * [Electrical Characteristic Analyses](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Electrical-Analyses)
