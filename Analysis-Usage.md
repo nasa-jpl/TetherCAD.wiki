@@ -798,3 +798,22 @@ capacity = determine_spool_od(tether, tether.minBendRadius*2, 150)
 ### Output
 ![Screenshot 2024-01-11 at 12 14 23 PM](https://github.jpl.nasa.gov/storage/user/10303/files/29bbd07a-cd76-4fea-a8ac-6f2604829fe4)
 
+## Determine Spool Volume
+
+This analysis uses the dimensions of a spool (ID, OD, Width) to quickly calculate the amount of volume available for a tether. It returns the volume in $mm^{3}$ and takes the following arguments:
+* outerDiameter: Outer diameter of the spool in mm.
+* innerDiameter: Inner diameter of the spool in mm.
+* spoolWidth: Width the spool in mm.
+
+This analysis can be run using the `determine_spool_vol()` function in `SpoolAnalysis.py` and an example of its use can be seen below:
+### Code
+```
+from tethercad.calculation_libraries.SpoolAnalysis import determine_spool_vol
+
+vol = determine_spool_vol(200, 100, 150)
+print("Volume available for tether: %f mm^3" % vol)
+```
+
+### Output
+![Screenshot 2024-01-11 at 12 21 31 PM](https://github.jpl.nasa.gov/storage/user/10303/files/b109ea1c-77f2-4e9d-a160-1283f36251c9)
+
