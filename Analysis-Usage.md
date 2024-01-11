@@ -670,3 +670,47 @@ print("Spool capacity: %fm" % capacity)
 ### Output
 ![Screenshot 2024-01-11 at 11 29 06 AM](https://github.jpl.nasa.gov/storage/user/10303/files/53169da4-fe04-4718-b01f-df19fecf60af)
 
+## Average Margined Spool Capacity
+
+It is unlikely though that either hex or square packing will be perfect when winding a given tether onto a spool. The tether will stack on top of the lower layer exactly in some cases and fall into the gaps in others. An example of a wrapping pattern that is thought to be more realisitc can be seen in the cross section below:
+
+![Screenshot 2024-01-10 at 5 35 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/b314e04f-afdf-438c-bcdd-fe9b9227cf09)
+
+As a result, the average margined spool capacity uses the square and hex packing analyses and computes their average, with the goal of better estimating the capacity of a spool when this is the case. Additionally, it allows the user to specify an acceptable margin, acting as a knockdown factor on the estimate. The results of this analysis with a 30% margin is 0.7 times the actual results of the average. This is helpful when a factor of safety is wanted on a spool design. 
+
+The `average_margined_spool_capacity()` function can be found in `SpoolAnalysis.py`, returns the resultant capacity in meters, and takes the following arguments:
+* innerDiameter: The inner diameter (ID) of the spool in mm. 
+* outerDiameter: The outer diameter (OD) of the spool in mm.
+* spoolWidth: The width of the spool in mm. 
+* tether: The RoundTetherDesign object to use to estimate the spool's capacity. 
+* packMargin: (Optional) The amount of margin to place on the capacity estimate. 0.5 Corresponds to 50%. Default is 0. 
+
+An example using this analysis to estimate the capacity of a spool for a tether design, with 20% margin is shown below:
+### Code 
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tethercad.calculation_libraries.SpoolAnalysis import average_margined_spool_capacity
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# Estimate the spool capacity
+capacity = average_margined_spool_capacity(tether.minBendRadius*2, 100, 300, tether, packMargin=0.2)
+print("Spool capacity: %fm" % capacity)
+```
+
+### Output
+![Screenshot 2024-01-11 at 11 41 13 AM](https://github.jpl.nasa.gov/storage/user/10303/files/b1178313-68d3-4d88-b081-4e35030734a4)
