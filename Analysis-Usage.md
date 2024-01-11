@@ -561,7 +561,7 @@ print("Conductance: {} S/m".format(conductance))
 ![Screenshot 2024-01-09 at 7 43 38 PM](https://github.jpl.nasa.gov/storage/user/10303/files/39e45eee-f736-478c-84cc-a7fba9f85a26)
 
 
-# Spooling Analysis
+# Spooling Analyses
 
 There are five spooling analyses within the SpoolAnalysis module. These analyses determine the capacity of a tether design on a spool with given dimension, or determine the outer diameter/width of a spool necessary to fit a given tether while constraining either the width or outer diameter. Each analysis is listed below:
 
@@ -583,7 +583,46 @@ An illustration is provided for clarity:
 
 ![SpoolRepresentation](https://github.jpl.nasa.gov/storage/user/10303/files/c097a08e-7ea4-4a70-8ea6-fea15a164359)
 
-## Spool Capacity Analysis
+## Squarepack Spool Capacity
 
-There are three separate methods within the tools to estimate the capacity of a spool: squarepack
+This analysis estimates the amount of a given tether design that can fit on a given spool by approximating perfect level winding. The wires are perfectly stacked on top of each other like stacking squares as shown in the image below:
+![Screenshot 2024-01-10 at 6 58 48 PM](https://github.jpl.nasa.gov/storage/user/10303/files/5761426d-b10a-4640-b3f4-9d9b1e3c5d12)
+
+The squares are rotated around the spool at each of their radii from the center axis, the circumference is calculated, and all of the circumference values are summed to give the total length of tether that this spool can fit. This analysis can be run using the `squarepack_spool_capacity()` function found in `SpoolAnalysis.py`, returns the capacity in meters, and takes the following arguments:
+* innerDiameter: The inner diameter (ID) of the spool in mm. 
+* outerDiameter: The outer diameter (OD) of the spool in mm.
+* spoolWidth: The width of the spool in mm. 
+* tether: The RoundTetherDesign object to use to estimate the spool's capacity. 
+
+An example of using the analysis and its output can be seen below:
+
+### Code
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tethercad.calculation_libraries.SpoolAnalysis import squarepack_spool_capacity
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# Estimate the spool capacity
+capacity = squarepack_spool_capacity(tether.minBendRadius*2, 100, 300, tether)
+print("Spool capacity: %fm" % capacity)
+```
+
+### Output
+![Screenshot 2024-01-10 at 7 14 12 PM](https://github.jpl.nasa.gov/storage/user/10303/files/90146ee4-8c4a-4cc3-b832-e6446626646e)
+
 
