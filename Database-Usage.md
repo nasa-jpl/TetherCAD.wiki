@@ -1,7 +1,6 @@
 # Overview
 
-This page gives an overview of the database system within TetherCAD. The database system was created to allow the user to use material properties and vendor-wires in their designs. It loads, processes, and provides databases specified in .csv files for use by the system. 
-There are two types of databases built in. The first is a material database. This database stores material properties to be used when constructing layers and by the various analyses. The second are wire databases. These databases contain information on wires from vendors that can be used in designs, and either contains electrical or fiber optic wires.
+This page gives an overview of the database system within TetherCAD. The database system was created to allow the user to use material properties and vendor-wires in their designs. It loads, processes, and provides databases specified in .csv files for use by the system, of which there are two types. The first is a material database. This database stores material properties to be used when constructing layers and by the various analyses. The second are wire databases. These databases contain information on wires from vendors that can be used in designs, and either contains electrical or fiber optic wires.
 
 ## Material Database
 
