@@ -570,6 +570,7 @@ There are five spooling analyses within the SpoolAnalysis module. These analyses
 * Average Margined Spool Capacity: Determines the length of a passed tether that can fit on the spool by averaging the Square and Hex Pack spool capacities. Returns the margined capacity if desired. 
 * Determine Spool Width: Increases the width of a spool until the passed tether fits, given outer and inner diameters.
 * Determine Spool OD: Increases the outer diameter of a spool until the passed tether first, given width and inner diameter. 
+* Spool Volume: Calculates the volume of a spool given inner diameter, outer diamaeter, and width.
 
 ## Spool Representation
 
@@ -714,3 +715,86 @@ print("Spool capacity: %fm" % capacity)
 
 ### Output
 ![Screenshot 2024-01-11 at 11 41 13 AM](https://github.jpl.nasa.gov/storage/user/10303/files/b1178313-68d3-4d88-b081-4e35030734a4)
+
+## Determine Spool Width
+
+This analysis determines the dimensions of a spool necessary to fit a specified tether design by keeping its OD and ID fixed while growing the width. It uses the average margined spool capacity analysis as its capacity estiamte at each iteration, and compares the capacity against the length property of the passed RoundTetherDesign object. 
+
+This analysis takes the following arguments:
+* tether: The RoundTetherDesign object as a tether design
+* innerDiameter: The fixed innerDiameter of the spool
+* outerDiameter: The fixed outerDiameter of the spool
+* packMargin: (Optional) The amount of margin to place on the capacity estimate. 0.5 Corresponds to 50%. Default is 0. 
+* verbose: (Optional) Wehther to print spool dimension information. Defaults to True.
+
+This analysis can be called using the `determine_spool_width()` function from `SpoolAnalysis.py`, and an example using this analysis to size the width of a spool for a given tether design with zero margin can be seen below:
+
+### Code 
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tethercad.calculation_libraries.SpoolAnalysis import determine_spool_width
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# Estimate the spool capacity
+capacity = determine_spool_width(tether, tether.minBendRadius*2, 300)
+```
+
+### Output
+![Screenshot 2024-01-11 at 12 07 22 PM](https://github.jpl.nasa.gov/storage/user/10303/files/9ab59fe1-6a6d-4de1-9b5f-b72b392f446f)
+
+## Determine Spool OD
+
+This analysis determines the dimensions of a spool necessary to fit a specified tether design by keeping its width and ID fixed while growing the OD. Ituses the average margined spool capacity analysis as its capacity estiamte at each iteration, and compares the capacity against the length property of the passed RoundTetherDesign object. 
+
+This analysis takes the following arguments:
+* tether: The RoundTetherDesign object as a tether design
+* innerDiameter: The fixed innerDiameter of the spool
+* width: The fixed width of the spool
+* packMargin: (Optional) The amount of margin to place on the capacity estimate. 0.5 Corresponds to 50%. Default is 0. 
+* verbose: (Optional) Wehther to print spool dimension information. Defaults to True.
+
+This analysis can be called using the `determine_spool_od()` function from `SpoolAnalysis.py`, and an example using this analysis to size the width of a spool for a given tether design with zero margin can be seen below:
+
+### Code
+```
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tethercad.calculation_libraries.SpoolAnalysis import determine_spool_od
+
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
+
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
+
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
+
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
+
+# Estimate the spool capacity
+capacity = determine_spool_od(tether, tether.minBendRadius*2, 150)
+```
+
+### Output
+![Screenshot 2024-01-11 at 12 12 24 PM](https://github.jpl.nasa.gov/storage/user/10303/files/f6e66698-3eac-455c-b7d3-ce314b64bc0f)
+
