@@ -796,5 +796,5 @@ capacity = determine_spool_od(tether, tether.minBendRadius*2, 150)
 ```
 
 ### Output
-![Screenshot 2024-01-11 at 12 12 24 PM](https://github.jpl.nasa.gov/storage/user/10303/files/f6e66698-3eac-455c-b7d3-ce314b64bc0f)
+![Screenshot 2024-01-11 at 12 14 23 PM](https://github.jpl.nasa.gov/storage/user/10303/files/29bbd07a-cd76-4fea-a8ac-6f2604829fe4)
 
