@@ -86,7 +86,7 @@ hundred_m_tether.illustrate(figdim=5)
 
 # Communication Characteristics
 
-In addition to electrical characteristics, a number of functions exist to provide useful information for communication/frequency dependent behavior of the tether design. These are the beginning portion of a larger effort to provide analyses informing on AC power transmission and data rate estimates for wires in a given tether design, however these analyses are not yet complete or verified and are not included as a result. 
+In addition to electrical characteristics, a number of functions exist to provide useful information for communication/frequency dependent behavior of the tether design. These are the beginning portion of a larger effort to provide analyses informing on AC power transmission and data rate estimates for wires in a given tether design, however many of these analyses are not yet complete or verified and are not included as a result. 
 
 ## RLCG Transmission Line Model
 An RLCG transmission line is used to model the tether for future use in communications/AC power analyses. In order to simplify this model however, the following assumptions are made:
