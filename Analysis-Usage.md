@@ -674,7 +674,7 @@ print("Spool capacity: %fm" % capacity)
 
 It is unlikely though that either hex or square packing will be perfect when winding a given tether onto a spool. The tether will stack on top of the lower layer exactly in some cases and fall into the gaps in others. An example of a wrapping pattern that is thought to be more realisitc can be seen in the cross section below:
 
-![Screenshot 2024-01-10 at 5 35 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/b314e04f-afdf-438c-bcdd-fe9b9227cf09)
+![Screenshot 2024-01-11 at 11 42 10 AM](https://github.jpl.nasa.gov/storage/user/10303/files/37c9a5bc-7a64-4c41-899c-40c74e9d3f89)
 
 As a result, the average margined spool capacity uses the square and hex packing analyses and computes their average, with the goal of better estimating the capacity of a spool when this is the case. Additionally, it allows the user to specify an acceptable margin, acting as a knockdown factor on the estimate. The results of this analysis with a 30% margin is 0.7 times the actual results of the average. This is helpful when a factor of safety is wanted on a spool design. 
 
