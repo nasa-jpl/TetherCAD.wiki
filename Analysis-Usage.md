@@ -755,7 +755,7 @@ capacity = determine_spool_width(tether, tether.minBendRadius*2, 300)
 ```
 
 ### Output
-![Screenshot 2024-01-11 at 12 07 22 PM](https://github.jpl.nasa.gov/storage/user/10303/files/9ab59fe1-6a6d-4de1-9b5f-b72b392f446f)
+![Screenshot 2024-01-11 at 12 15 09 PM](https://github.jpl.nasa.gov/storage/user/10303/files/6a64d291-d362-43c7-aa61-49cd22edca6e)
 
 ## Determine Spool OD
 
