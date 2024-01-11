@@ -1,10 +1,13 @@
 # Overview
 
 This page gives an overview of the database system within TetherCAD. The database system was created to allow the user to use material properties and vendor-wires in their designs. It loads, processes, and provides databases specified in .csv files for use by the system. 
+There are two types of databases built into the system. The first is a material database. This database stores material properties to be used when constructing layers and by the various analyses. The second are wire databases. This database contains information on wires from vendors that can be used in designs, and either contains electrical or fiber optic wires.
 
 ## Material Database
 
-There are two types of databases built into the system. The first is a material database. This database stores material properties to be used when constructing layers and by the various analyses. The second is a wire database. This database contains information on wires from vendors that can be used in designs, and either contains electrical or fiber optic wires. It records the following list of material properties from each material:
+The material database stores the material properties for many different materials. Layer objects require the name of a material entry to be passed on initialization, which corresponds to an entry within this database. Analyses for various performance metrics of the tether design use the specified material name to access the appropriate material database entry, and then use the values it contains as part of the analysis. 
+
+The material database records the following list of properties for each material:
 
 * Density
 * Ultimate Tensile Strength
@@ -18,7 +21,9 @@ There are two types of databases built into the system. The first is a material 
 
 In addition to these material properties, the name, a material category, notes, and a link to the source are also provided for each material to allow traceability. A predefined set of materials have been added that are common in tether designs, mostly using averages for materials provided by [MatWeb](https://www.matweb.com/).
 
-Because many different sources may use a number of different units, the units for each of these materials are also recorded along with their value. During processing, the system converts the given unit into a default unit for every entry in the database. In the event a material is missing an entry that is necessary, a value is pulled from a _representative material entry_. These are entries, corresponding to the material category that gives material properties averaged over a number of materials of the material type. There are five representative materials within the system:
+Because many different sources may use a number of different units, the units for each of these materials are also recorded along with their value. During processing, the system converts the given unit into a default unit for every entry in the database. 
+
+In the event a material is missing an entry that is necessary, a value is pulled from a _representative material entry_. These are entries, that are used to fill in the blanks when value are missing. The values for these entries are set by averaging the values of material properties of the same type. For example: the "Metal" representative entry gets its density as an average of the densities of all of the materials within the database. There are five representative materials within the system:
 * Polymer
 * Metal
 * Ferromagnetic Metal (just called ferromagnetic)
@@ -27,7 +32,7 @@ Because many different sources may use a number of different units, the units fo
 
 ### Adding Materials
 
-Materials can be added by simply modifying the existing .csv file. Simply fill in the fields and rerun the code and the new material will be added to the DataFrame. A separate material database can be used. The DatabaseControl object can be initialized with a path that overrides the default (set to the databases folder within TetherCAD as a default) if desired. Any material database _must_ have the name: "material_DB.csv" and should follow the same format as the original. 
+Materials can be added by modifying the existing .csv file. Simply fill in the fields and rerun the code and the new material will be added to the DataFrame. In addition, a completely separate material database can be specified if desired. The DatabaseControl object can be initialized with a path that overrides the default (set to the databases folder within TetherCAD) to use a different database. Any material database _must_ have the name: "material_DB.csv" and should follow the exact same format as the original. 
 
 ## Wire Databases
 
