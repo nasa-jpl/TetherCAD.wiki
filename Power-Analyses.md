@@ -13,15 +13,15 @@ The analysis attempts to find a solution by formulating a quadratic equation usi
 The analysis returns the efficiency expressed as a percentage for each solution of the tether design's power transmission. Additionally, the analysis prints more specific information when the print results argument it set to true, and per-conductor information when the verbose flag is set to true. 
 
 The DC power transmission analysis can be run using the function `dc_power_transmission_analysis()` from `PowerAnalysis.py`. It takes the following arguments:
-* tether - The tether design for which to estimate the power.
-* tetherVoltage - The input voltage of the tether (V).
-* desiredPower - The desired power to transmit to a load on the other end of the tether
-* send_paths - A list of layer paths corresponding to electrical `Wire` objects within the tether, used as the send path.
-* return_paths - A list of layer paths corresponding to electrical `Wire` objects within the tether, used as the return path.
-* print_results - Whether or not to print the full results of the analysis. Defaults to True.
-* temp - The temperature of the conductors in Celsius. Defaults to 20.
-* verbose - Whether to print wire specific information if print_results is True. Defaults to False.
-* analysis_name - Takes a string to use to name the analysis in the output. Useful when running several for comparison. Defaults to "".
+* tether: The tether design for which to estimate the power.
+* tetherVoltage: The input voltage of the tether (V).
+* desiredPower: The desired power to transmit to a load on the other end of the tether
+* send_paths: A list of layer paths corresponding to electrical `Wire` objects within the tether, used as the send path.
+* return_paths: A list of layer paths corresponding to electrical `Wire` objects within the tether, used as the return path.
+* print_results: (Optional) Whether or not to print the full results of the analysis. Defaults to True.
+* temp: (Optional) The temperature of the conductors in Celsius. Defaults to 20.
+* verbose: (Optional) Whether to print wire specific information if print_results is True. Defaults to False.
+* analysis_name: (Optional) Takes a string to use to name the analysis in the output. Useful when running several for comparison. Defaults to "".
 
 ## DC Power Transmission Example
 
