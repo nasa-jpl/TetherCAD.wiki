@@ -1,5 +1,5 @@
 This page demonstrates key points of using the analyses within the tools. These analyses fall into several categories:
-* [Geometry-Informed Analyses](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Geometry-Informed-Analyses)
+* [Geometry Informed Analyses](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Geometry-Informed-Analyses)
 * [Electrical Analyses](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Electrical-Analyses)
 * [Communication Analyses](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Communication-Analyses)
 * [Power Analyses](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Power-Analyses)
