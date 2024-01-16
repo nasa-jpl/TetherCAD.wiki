@@ -1,6 +1,6 @@
 # TetherCAD Wiki
 
-Hello! Welcome to the TetherCAD wiki! This page seeks to document the TetherCAD library for ease of use. 
+Hello! Welcome to the TetherCAD wiki! This page seeks to document the TetherCAD library for ease of use. For the best explanation work through the documentation in top-down order in the sidebar. The pages section can be used to search more easily for sections/subsections. 
 
 ## Overview
 
