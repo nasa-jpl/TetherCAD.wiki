@@ -1,3 +1,5 @@
+The first portion of using the tools is to construct a given tether design using the geometry system. This geometry represents the construction of a tether, can be viewed as a cross section, and is the common input for many of the analysis functions used down the road to answer questions about a given design. 
+
 # Overview
 
 This section describes more detailed usage for TetherCADs geometry system. This system was created as a way for users to properly describe the construction of their tethers. These tethers are often manufactured by layering/wrapping materials from the inside out, and as a result the construction follows this methodology. 
