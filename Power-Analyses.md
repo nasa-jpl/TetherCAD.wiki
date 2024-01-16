@@ -1,4 +1,8 @@
-Currently, the power analysis only consists of a DC power analysis. Given a tether design, source voltage, desired power transmission, and a list of send/return paths, this analysis calculates the efficiency of the tether to deliver the desired power.
+The Power Analyses use any electrical Wire objects in a tether design to estimate the power transmission characteristics of the tether. For DC this estimate is straightforward, however for AC the specific materials and geometry of the tether design have an impact on the tether's transmission capabilities. Currently, the power analysis only consists of a DC power analysis, but an AC power analysis will be added in the future. 
+
+# DC Power Analysis
+
+Given a tether design, source voltage, desired power transmission, and a list of send/return paths, this analysis calculates the efficiency of the tether to deliver the desired power.
 
 It requires the user to identify the send and return wires for the tether, by passing the layer paths of the desired wires in a pair of lists. The paths of available wires within a design can be found using the RoundTetherDesign.findWires() function. 
 
@@ -6,11 +10,11 @@ The analysis attempts to find a solution by formulating a quadratic equation usi
 
 The analysis returns the efficiency expressed as a percentage for each solution of the tether design's power transmission. Additionally, the analysis prints more specific information when the print results argument it set to true, and per-conductor information when the verbose flag is set to true. 
 
-# DC Power Transmission Example
+## DC Power Transmission Example
 
 Here is an example of defining a 100m tether using vendor data, and then running the DC power transmission analysis.
 
-## Code
+### Code
 ```
 from tethercad.databases.DatabaseControl import DatabaseControl, searchEntry, build_multiplier
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
@@ -63,7 +67,7 @@ efficiency = dc_power_transmission_analysis(hundred_m_tether, 240, 1000, send_na
 hundred_m_tether.illustrate(figdim=5)
 ```
 
-## Output
+### Output
 <img width="374" alt="Screenshot 2023-12-29 at 4 07 20 PM" src="https://github.jpl.nasa.gov/storage/user/10303/files/983ef80b-e080-44ac-acd9-4871c7e37a28">
 
 ![Screenshot 2023-08-22 at 7 41 00 PM](https://github.jpl.nasa.gov/storage/user/10303/files/bfcb15ed-a0ce-44d6-8ff2-0e4ead97fce1)
