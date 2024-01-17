@@ -72,6 +72,7 @@ Overall idea of analyses (functions that take design as an input, calculate metr
 Talk about the design behind analyses that are glossed over
 - Strength Analyses
 - Power Analyses
+ - Stability of solutions
 - Spooling Analyses
 - AC Resistance
 
