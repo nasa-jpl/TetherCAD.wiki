@@ -24,20 +24,42 @@ The other way in which layers can encapsulate each other is by embedding them, s
 
 ### Geometry Definition
 
-When layers are first created, their constructor defines the geometry of the layer. This includes properly sizing it to fit any members, organizing the members within the layer, and solving any collisions. 
+When layers are first created, their constructor defines the geometry of the layer. This includes properly sizing it to fit any members, organizing the members within the layer, and solving any collisions. The position of each member within a geometry is tracked in both polar and Cartesian coordinates, recorded by the member itself. It is important to note that the geometry definition does _not_ guarantee an optimal geometry configuration, but reasonably adjusts and sizes layers until everything fits.
 
 #### Scaling the Start Radius
-This process first starts by determining a logical radius, referred to as the member start radius, that allow the members to fit radially within this layer. At a high level: it checks whether the members fit by iteratively placing them, summing the angle taken by each. If this angle sum does not exceed $2\pi$, then the members fit at this radius. Otherwise, the start radius is increased by a configurable step size, and the process starts again.
+This process first starts by determining a logical radius, referred to as the member start radius, that allow the members to fit radially within this layer. At a high level: it checks whether the members fit by iteratively placing them, summing the angle taken by each if they are assumed tangent to each other. If this angle sum does not exceed $2\pi$, then the members fit at this radius. Otherwise, the start radius is increased by a configurable step size, and the process starts again.
 
-The fit check for the given list of members is done by iteratively increasing the angle 
+The following figure illustrates this process in detail. Theta 0-4 are calculated by defining each triangle between tangent members and the center, and solving. The angle between the last and first member is calculated by summing their radii, $r_{1}$ and $r_{2}$ in the figure, (even if there is space between them) and using the same triangle method as before. This estimated angle is also summed with theta 0-4. At this point, the initial polar and equivalent Cartesian coordinates for the members have been set, along with all layers below the members in the tree. If the sum of these angles exceeds $2\pi$, then the start radius is increased and the process starts again. 
 
-The following figure illustrates this process in detail. Theta 0-4 are calculated by defining each triangle between tangent members and the center, and solving. Theta 5 and 6 are done considering each 
+![Screenshot 2024-01-22 at 6 09 10 PM](https://github.jpl.nasa.gov/storage/user/10303/files/b83cde51-4fbd-414b-b421-8655c97346db)
 
-![Screenshot 2024-01-18 at 7 00 00 PM](https://github.jpl.nasa.gov/storage/user/10303/files/13982ca2-2789-41e9-875c-870f662de5bb)
+#### Filling Extra Space
 
-TODO: When does this happen, how does it work
+If the sum of the angles calculated by the start-radius process is less than $2\pi$, the remainder is divided amongst the members and this result is added to the angle component of the polar coordinates of each. The coordinates of all layers below these members in the tree are also updated accordingly. At this point, the cross section will look something like the following figure:
+
+![Screenshot 2024-01-22 at 6 12 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/453c5c28-0403-4f7f-b408-4ffd8d00cc82)
+
+#### Adjusting for collisions
+
+At this point, it is possible that some collisions may exist between members. As a result, each member is checked to be at least tangent to each other member in the list. If this check is failed, meaning the euclidean distance between the centers of two members is less than the sum of their radii, then a collision is detected. In order to solve collisions, a scale factor for all pairs of colliding members is calculated as $(r_{mem1} + r_{mem2}) / dist(mem1, mem2)$, where $r_{mem1}$ and $r_{mem2}$ are the radii of two colliding members, and $dist(mem1, mem2)$ is the euclidean distance between the centers of both colliding members. 
+
+The largest of these scale factors is applied to the radius component of the polar coordinates of _all_ members within the layer, moving things outwards until all collisions are solved. The polar and equivalent Cartesian coordinates of the members and layers below them are updated by this process. 
+
+#### Resizing the Layer
+
+At this point, it is possible that the outer radius of the layer containing the members is not large enough to fully contain them, so it needs to be resized. The thickness of this layer is adjusted to be greater than or equal to the greatest sum of any member's radius, and its distance from the center of the tether design, resizing it to look similar to the following figure:
+
+![Screenshot 2024-01-22 at 6 52 51 PM](https://github.jpl.nasa.gov/storage/user/10303/files/b57224f0-b52c-4292-9355-4211b8afc24c)
+
+At this point, the geometry definition for this layer is complete. The overall process (excluding collisions as none are present) can be viewed in sequence in the following .gif: 
+
+![ezgif com-animated-gif-maker](https://github.jpl.nasa.gov/storage/user/10303/files/88d87b07-2d70-41ad-9f5e-bde55e93d9a4)
+
+
 
 ### Layer Access & Copies
+
+
 
 TODO: why layers are copied, and how to access them
 
