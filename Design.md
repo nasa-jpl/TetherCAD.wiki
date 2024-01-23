@@ -51,13 +51,15 @@ At this point, it is possible that the outer radius of the layer containing the 
 
 ![Screenshot 2024-01-22 at 6 52 51 PM](https://github.jpl.nasa.gov/storage/user/10303/files/b57224f0-b52c-4292-9355-4211b8afc24c)
 
-At this point, the geometry definition for this layer is complete. The overall process (excluding collisions as none are present) can be viewed in sequence in the following .gif: 
+Once completed, the geometry of this layer is defined. This step by step process (excluding solving collisions) can be seen in the following animation:
 
-![ezgif com-animated-gif-maker](https://github.jpl.nasa.gov/storage/user/10303/files/88d87b07-2d70-41ad-9f5e-bde55e93d9a4)
+![Untitled design](https://github.jpl.nasa.gov/storage/user/10303/files/37d9ceb2-81ca-4227-8db3-a4a64dddde7f)
 
+### Copies & Layer Access
 
+Any passed member and inner layers to a given layer object are deep copied by default. This is to ensure that distinct representations of each layer exist (even if the same object is reused) and to prevent issues from arising during the geometry definition by moving a single object. This functionality can be turned off if desired, but is done so at the user's risk. 
 
-### Layer Access & Copies
+As are result: each layer (once added to the final RoundTetherDesign) is assigned a path value to represent its location within the tree and to provide access. A number of analyses, such as the DC power transmission analysis, takes these paths as an input. More information on these paths, how they are assigned, and helper functions can be found in the [RoundTetherDesign Class](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Geometry-Usage#roundtetherdesign-class) documentation. 
 
 
 
