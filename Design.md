@@ -41,7 +41,7 @@ If the sum of the angles calculated by the start-radius process is less than $2\
 
 #### Adjusting for collisions
 
-At this point, it is possible that some collisions may exist between members. As a result, each member is checked to be at least tangent to each other member in the list. If this check is failed, meaning the euclidean distance between the centers of two members is less than the sum of their radii, then a collision is detected. In order to solve collisions, a scale factor for all pairs of colliding members is calculated as $(r_{mem1} + r_{mem2}) / dist(mem1, mem2)$, where $r_{mem1}$ and $r_{mem2}$ are the radii of two colliding members, and $dist(mem1, mem2)$ is the euclidean distance between the centers of both colliding members. 
+At this point, it is possible that some collisions may exist between members. While the start radius scaling process ensures that members next to each other are not colliding, it does not ensure no collisions are present. As a result, each member is checked to be at least tangent to each other member in the list. If this check is failed, meaning the euclidean distance between the centers of two members is less than the sum of their radii, then a collision is detected. In order to solve collisions, a scale factor for all pairs of colliding members is calculated as $(r_{mem1} + r_{mem2}) / dist(mem1, mem2)$, where $r_{mem1}$ and $r_{mem2}$ are the radii of two colliding members, and $dist(mem1, mem2)$ is the euclidean distance between the centers of both colliding members. 
 
 The largest of these scale factors is applied to the radius component of the polar coordinates of _all_ members within the layer, moving things outwards until all collisions are solved. The polar and equivalent Cartesian coordinates of the members and layers below them are updated by this process. 
 
@@ -66,7 +66,11 @@ Wires are common within electromechanical tethers, and as a result a special des
 
 ### Electrical Wires
 
-Electrical wires, representing wires that transmit electricity, are made of two basic components in TetherCAD: a conductor (inner) layer, and an insulation layer. While wires in other applications may have a variety of other layers providing additional strength and shielding, adding these addition layers is left to the user to keep the wire class as generic as possible.  
+Electrical wires, representing wires that transmit electricity, are made of two basic components in TetherCAD: a conductor (inner) layer, and an insulation layer. While wires in other applications may have a variety of other layers providing additional strength and shielding, adding these addition layers is left to the user to keep the wire class as generic as possible. 
+
+### Optical Wires
+
+Optical wires, representing fiber optic cable, are made of three basic components in TetherCAD: an innermost core layer, a cladding layer, and an insulation layer. The sizing of the core/cladding layers tend to follow a few industry standards, so they are classified with an additional keyword: singlemode or multimode. This additional classification determines the sizing of the individual layers based on standards.Currently, there is not any analyses that estimate the effective communication data rate of these fiber optic cables, but they are considered in the strength and minimum-bend-radius analyses.  
 
 ## RoundTetherDesign
 
@@ -74,13 +78,37 @@ The entirety of a tether design is represented using the RoundTetherDesign objec
 
 # Database Design
 
+The database system within TetherCAD has the overall purpose of providing material properties for analyses that need them, allowing the user to use existing wire and optical fiber designs, enforces consistent units, and provides traceability for how the results are calculated. An overview of the database system has already been given in a past section, so this section will talk about the overall database design. 
 
+The database system within TetherCAD was designed to be simple to use and provide a number of convenience functions for the user when working with material properties and units. Each individual database is represented as a specially formatted .csv file for storage and as a [pandas](https://pandas.pydata.org/) DataFrame within the tools to promote compatibility with multiple other libraries. Entries into the databases have their specified units automatically converted to the defaults within the system removing the need for users to ensure that units across material and wire database entries are consistent. 
 
+The database is accessed via a `DatabaseControl` object which is a singleton, meaning that only one of these objects is allowed to exist across the entire process. This is to ensure that analyses and tether designs are all using the same versions of the wire/material database, are computing in the same units, etc. On initial instantiation, this object searches in the databases folder of the TetherCAD installation directory for any files with a name matching a specific format, and loads these databases into the tools. More information on modifying and adding database files can be found in the [Database Usage](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Database-Usage) section of the wiki.
 
+## Different Database Formats
 
+Currently, there are two different kinds of databases within the tools. The first is the material database. As specified in the database system overview, this database provides material properties to analyses. The second type is wire databases. These databases are used to represent wire catalogs within TetherCAD, which can be used to add existing wires into tether designs. Each of these databases should provide a link to where the data came from, allowing the values to be traced back to a specific source for later use. 
 
+### Material Database - Representative Materials
 
+Mentioned previously in the material database documentation is the concept of a representative material. Different analyses within TetherCAD make use of a number of different material properties, some of which are not easily available from manufacturer datasheets or online databases. As a result this information is autofilled from a representative material. The properties of this material are determined using a collection of materials from the same type such as polymers, metals, aramids, etc. The values across all material properties of the collection are averaged, and the idea is to provide an estimate of a missing material property that is somewhat reasonable. 
 
+Currently, there are 6 representative material types within TetherCAD:
+* Polymers
+* Metals
+* Ferromagnetic (Ferromagnetic metals, which have greatly differing permeability properties)
+* Glass
+* Aramid
+* Air (stand-in for empty space)
+
+Every material entry within TetherCAD is currently categorized into one of these six categories. When one of these materials is used to autofill a value, a warning is issued to the user indicating which material and which property is being auto filled.  
+
+## Unit Conversions
+
+The database system also provides a number of functions for unit conversions. While not comprehensive, it provides conversions between a large number of common formats by effectively building a multiplier to move between the two. The `build_multiplier()` function returns a multiplier value to go from the unit to the default, specified as a string. This function uses regular expressions to parse the unit string to build a conversion factor when multiple units are included, such as converting "lb/ft to g/m". This identifies matching units from strings with the same formats and replaces each with a conversion factor stored within the database system. In the above example, when converting from "lb" to "g" the "lb" is replaced with $453.492$ and the "ft" is replaced with $0.3048$. The resulting string: "453.492/0.3048" is used to generate a multiplier using Python's `eval()` function. This process can also handle powers using the "^" character, as well as multiplication and division of different units.
+
+The process for converting temperature values works differently however. Temperature values present as part of a larger unit, such as "K/m^2" can be converted to another format using a multiplier, but simply converting "K" to "C" does not work this way. As a result, this specific case is handled by its own set of functions.
+
+The conversion multipliers from a given unit to other units is specified using a number of functions. Additional conversion functions can be added to the tools by following the same format, and updating the `get_conf_func()` function. In the future, it is likely this will take the form of a table system, to avoid the need for redundant functions to perform the conversion. 
 
 Database System:
 
