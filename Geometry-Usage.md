@@ -78,7 +78,7 @@ The RoundTetherDesign class also has a number of useful helper functions that he
 
 In addition to providing context, the RoundTetherDesign object has the important function of assigning a "path" to each layer in the tree so it can be uniquely identified. These paths describe how the tree should be traversed to identify a given layer. Layers are numbered starting from 1 moving outside in, and have two letter designations: "L" and "M". 
 
-The "L" designation represents cocentric organization. For example: "L1" represents the outermost layer of the tether, and "L3" represents the third concentric layer including the first. The "M" designation represents a radial organization. "M4" represents the 4th radial layer within a Layer's memberList. These designations are chained together into path strings to allow the user to select any layer within a design. For example: the designation: "L3M2L1" represents the 3rd concentric layer's second memberList index's outer layer. 
+The "L" designation represents concentric organization. For example: "L1" represents the outermost layer of the tether, and "L3" represents the third concentric layer including the first. The "M" designation represents a radial organization. "M4" represents the 4th radial layer within a Layer's memberList. These designations are chained together into path strings to allow the user to select any layer within a design. For example: the designation: "L3M2L1" represents the 3rd concentric layer's second memberList index's outer layer. 
 
 The following figures depict the numbering rules for concentric and radial paths:
 
