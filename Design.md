@@ -57,21 +57,22 @@ Once completed, the geometry of this layer is defined. This step by step process
 
 ### Copies & Layer Access
 
-Any passed member and inner layers to a given layer object are deep copied by default. This is to ensure that distinct representations of each layer exist (even if the same object is reused) and to prevent issues from arising during the geometry definition by moving a single object. This functionality can be turned off if desired, but is done so at the user's risk. 
+Any passed member and inner layers to a given layer object are deep copied by default. This is to ensure that distinct representations of each layer exist (even if the same object is reused) and to prevent issues from arising during the geometry definition by moving a single object. This functionality can be turned off if desired using an option in the Layer class's constructor, but is done so at the user's risk. 
 
-As are result: each layer (once added to the final RoundTetherDesign) is assigned a path value to represent its location within the tree and to provide access. A number of analyses, such as the DC power transmission analysis, takes these paths as an input. More information on these paths, how they are assigned, and helper functions can be found in the [RoundTetherDesign Class](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Geometry-Usage#roundtetherdesign-class) documentation. 
-
-
-
-TODO: why layers are copied, and how to access them
+In order to manage each of these copied objects: each layer in the tree is assigned a path value to represent its location and provide access. This is only done once the tree is added to a RoundTetherDesign object. A number of analyses, such as the DC power transmission analysis, takes these paths as an input. More information on these paths, how they are assigned, and helper functions can be found in the [RoundTetherDesign Class](https://github.jpl.nasa.gov/Tethers/Analysis/wiki/Geometry-Usage#roundtetherdesign-class) documentation. 
 
 ## Wire
+Wires are common within electromechanical tethers, and as a result a special designation of the Layer class, referred to as the wire, is used to represent them. Wires in this case can be of two types: electrical, and optical. This special designation is used to make them easily identifiable within the tree (as they are needed for several analyses) and to allow wire objects to be built automatically from databases containing size/material information. Currently, wires are approximated within the tool as solid-core, but stranded wires are often used for applications such as AC power and support for them may be added in the future. 
 
-Talk about them as a special designation of Layer, representing a wire construction
+### Electrical Wires
+
+Electrical wires, representing wires that transmit electricity, are made of two basic components in TetherCAD: a conductor (inner) layer, and an insulation layer. While wires in other applications may have a variety of other layers providing additional strength and shielding, adding these addition layers is left to the user to keep the wire class as generic as possible.  
 
 ## RoundTetherDesign
 
-TODO: Layers represent cross section, this object provides helper functions and additional context 
+The entirety of a tether design is represented using the RoundTetherDesign objects. While the tree of Layer objects represents the design of a cross section, this object encapsulates the entire design. There are other formats for tether designs, such as coaxial and flat designs, which may be added in the future. However at the moment the RoundTetherDesign is the only design paradigm used in the system. This object is used to manage the tree by performing functions such as assigning paths, contains the final tree, and provides helper functions that the user or other pieces of TetherCAD utilize to analyze the given design. 
+
+# Database Design
 
 
 
@@ -80,20 +81,6 @@ TODO: Layers represent cross section, this object provides helper functions and 
 
 
 
-
-
-It should contain the following: 
-
-Geometry System:
-
-- Link to concept of layers & members
-- Layers contain what they wrap or embedded members. 
-- Tethers constructed like an onion from middle->out
-- Tether design represented as a linked tree 
-
-- Overview of how geometry definition works (each of the functions in the form of pseudo code) 
-
-- Talk about why this approach was chosen, but some of the limitations too
 
 Database System:
 
