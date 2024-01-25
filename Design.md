@@ -118,8 +118,42 @@ The conversion multipliers from a given unit to other units is specified using a
 
 # Analyses Design
 
-With the two other main pieces of TetherCAD (geometry system and database system) used to construct tether designs, the analysis portion deals with 
+With the two other main pieces of TetherCAD (geometry system and database system) used to construct tether designs, the analysis portion uses these designs to estimate key performance metrics of the tethers. The main advantages of these tethers is that they can provide a power transmission medium, a communication medium, and can support loads on either end. As a result, the analyses focus on providing estimations of characteristics in these three areas. 
 
+The general workflow of the tools is to begin by defining a tether design, and then passing this design to any any analyses that should be run. This allows for much greater flexibility in the design of these analyses, and a key strength of the tool is that they can easily be built upon to compare designs or determine characteristics which provide the desired results. This is why many of the printouts from analyses need to be enabled/disabled.
+
+The following sections will expand on the discussion of analyses that require a more detailed explanation than provided in their respective usage pages. 
+
+## Strength Analysis 
+Talk about how the calculation of a single strength estimate is difficult, so a solution providing bounds is used instead.
+Talk briefly about why each of the two bounds is the lower or upper bound
+
+### Straight-Run Strength Design
+Talk about the design/operation of the straight-run strength
+
+### Unhelix Strength Design
+Talk about the design/operation of the unhelix sgrength
+
+## DC Power Analysis
+Provides power analysis of tether design (currently only DC). 
+Talk about how solutions not being found are identified
+Talk about the "stability" of the solutions
+
+## AC Resistance
+Provide AC resistance in a way that allows scaling from DC resistance with frequency
+Present the specific equations used, rather than just pointing to them like in the original design. 
+
+# Future Work
+Talk about some future tools additions that may be explored, such as:
+* Some representative tether designs (defaults)
+* AC Power Analysis
+* OOK Comm Analysis
+* QAM with OFDM Comm Analysis
+* Stranded cable support (and estimation of AC resistance using it)
+* Support for Coaxial wires
+* More flexibility when defining tether geometries
+* Flat and Coaxial tether design objects
+* Potentially a GUI for simple use
 
 Analyses:
 
@@ -129,7 +163,6 @@ Talk about the design behind analyses that are glossed over
 - Strength Analyses
 - Power Analyses
  - Stability of solutions
-- Spooling Analyses
 - AC Resistance
 
 
