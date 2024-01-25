@@ -22,6 +22,12 @@ One of the ways in which layers can encapsulate each other is by wrapping around
 
 The other way in which layers can encapsulate each other is by embedding them, such as wires embedded in a filler material. This possibility is provided by members, which are organized radially within a layer. Members are kept track using a list kept by the Layer object which encapsulates them. There are many different ways to organize these members, and the approach taken here is detailed in the geometry definition section. 
 
+Oftentimes during the construction of tethers, the members are effectively wrapped around the inner layer in a helical pattern. This can be for a number of reasons, such as to prevent these members from seeing strain when the tether is loaded. As a result the layer class has the optional "helix_angle" argument which sets the helix angle of the member. The following figure illustrates a top-down cross section of a tether design, pointing out the helix angle. An angle of 90 degrees corresponds to no wrapping. 
+
+![Screenshot 2024-01-25 at 4 24 01 PM](https://github.jpl.nasa.gov/storage/user/10303/files/e82c38c4-fea2-4cc2-909a-8d805ed5b5c0)
+
+This angle is used in conjunction with the length of the overall tether to calculate the length of each specific member. This can be used to estimate how much of a given wire is necessary for a tether design, and has an effect on the resistance, mass, and strength values of the tether design. 
+
 ### Geometry Definition
 
 When layers are first created, their constructor defines the geometry of the layer. This includes properly sizing it to fit any members, organizing the members within the layer, and solving any collisions. The position of each member within a geometry is tracked in both polar and Cartesian coordinates, recorded by the member itself. It is important to note that the geometry definition does _not_ guarantee an optimal geometry configuration, but reasonably adjusts and sizes layers until everything fits.
@@ -110,13 +116,10 @@ The process for converting temperature values works differently however. Tempera
 
 The conversion multipliers from a given unit to other units is specified using a number of functions. Additional conversion functions can be added to the tools by following the same format, and updating the `get_conf_func()` function. In the future, it is likely this will take the form of a table system, to avoid the need for redundant functions to perform the conversion. 
 
-Database System:
+# Analyses Design
 
-- Link to database overview
-- Overall philosophy behind the database: allowing materials and providing traceability for where the numbers come from
-- Different databases (wires & materials)
-- Representative materials justification
-- How unit conversions work (standalone & to convert units to known)
+With the two other main pieces of TetherCAD (geometry system and database system) used to construct tether designs, the analysis portion deals with 
+
 
 Analyses:
 
