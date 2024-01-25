@@ -155,14 +155,6 @@ Talk about some future tools additions that may be explored, such as:
 * Flat and Coaxial tether design objects
 * Potentially a GUI for simple use
 
-Analyses:
 
-Overall idea of analyses (functions that take design as an input, calculate metrics. Done in a way to allow them to be chained for more powerful applications
-
-Talk about the design behind analyses that are glossed over
-- Strength Analyses
-- Power Analyses
- - Stability of solutions
-- AC Resistance
 
 
