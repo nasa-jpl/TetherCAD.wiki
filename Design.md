@@ -125,14 +125,26 @@ The general workflow of the tools is to begin by defining a tether design, and t
 The following sections will expand on the discussion of analyses that require a more detailed explanation than provided in their respective usage pages. 
 
 ## Strength Analysis 
-Talk about how the calculation of a single strength estimate is difficult, so a solution providing bounds is used instead.
-Talk briefly about why each of the two bounds is the lower or upper bound
+
+An accurate calculation of the strength of complicated tether designs is difficult, as a large amount of modeling is necessary to account for interactions between members and layers. Additionally, many tethers use braided layers to add strength/electrical shielding, and accurately estimating the strength of these braids and their effect on other members/layers is also very difficult. Another issue comes into play when considering what exactly the "strength" of the tether should represent. Is it the ultimate tensile strength, the strength at which the first layer breaks, the strength at which a subset of layers/members that are absolutely necessary for operation breaks? 
+
+To keep things general, and to operate with safety margin, TetherCAD considers the breaking strength of a tether to occur when _any_ layer within the tether design hits its yield strain. It is calculated using the material properties of the layers in the tether, and is presented as a set of estimated bounds using two different approaches. 
+
+One of these approaches, namely the straight-run strength calculates the strength of the tether assuming that any helixed members are not allowed to unwrap when the tether elongates. This means that all layers experience load simultaneously, and will contribute to strength with a strain equal to the lowest yield strain of each layer in the tether. This is thought to be a more conservative estimate and as a result acts as the lower bound of the tether's estimated strength. 
+
+Conversely, unhelix-strength approach calculates the strength of the tether assuming that any helixed members are allowed to unwrap themselves when the tether elongates. As a result, layers experience load once the overall tether elongation exceeds their length, and are at different places along their strain curve, contributing different amounts to the strength estimate. This is thought to be the less conservative estiamte and as a result acts as the upper bound of the tether's estimated strength. 
+
+Both of these approaches treat the tether as a series of parallel springs, but calculate the elongation of the set of springs differently. Both are discussed in more detail in their following subsections. 
 
 ### Straight-Run Strength Design
-Talk about the design/operation of the straight-run strength
+The straight-run strength analysis within the system considers the layers as parallel springs that see load equally. This iterates through each layer, calculates its yield strain from the yield stress & young's modulus of its material, and calculates an effective spring constant using the layer's cross sectional area & material's young's modulus. 
+
+It sums each of these spring constants into an effective estimated spring constant for the entire tether, and multiplies it by the minimum identified yield strain in order to estimate the strength of the tether. It also keeps track of the layer's specific spring constant in a list to provide per-layer contribution to the overall strength. 
 
 ### Unhelix Strength Design
-Talk about the design/operation of the unhelix sgrength
+The unhelix strength analysis works similarly to the straight run analysis in that it seeks to find an overall 
+
+
 
 ## DC Power Analysis
 Provides power analysis of tether design (currently only DC). 
