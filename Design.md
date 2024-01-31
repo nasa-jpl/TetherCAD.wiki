@@ -141,11 +141,6 @@ The straight-run strength analysis within the system considers the layers as par
 
 It sums each of these spring constants into an effective estimated spring constant for the entire tether, and multiplies it by the minimum identified yield strain in order to estimate the strength of the tether. It also keeps track of the layer's specific spring constant in a list to provide per-layer contribution to the overall strength. 
 
-Below is some pseudocode for the approach:
-```
-
-```
-
 
 ### Unhelix Strength Design
 The unhelix strength analysis works similarly to the straight run analysis in that it seeks to calculate the strength of the tether using estimated spring constants of each layer. However, this analysis works a bit differently from the straight-run strength as the strain each layer sees is put in terms of the total tether's elongation. 
@@ -154,19 +149,10 @@ This process begins by placing all of the layers in the tether design into a lis
 
 Then, the list is looped through again, and only layers with a length of less than or equal to this tether yield length are considered. If a layer is under this yield length, the spring constant is calculated as the young's modulus of the layer material times the cross sectional area, divided by the length. The overall break force for this layer is calculated by taking the product the spring constant times the amount of stretch of the layer, and it is summed with the other layers to provide an overall total estimated strength. Like the previous analysis it also records per-layer data to determine how much each layer is contributing to the strength estimate. 
 
-Some pseudocode for this approach can be seen below:
-```
-
-```
-
-
-
-## DC Power Analysis
-Provides power analysis of tether design (currently only DC). 
-Talk about how solutions not being found are identified
-Talk about the "stability" of the solutions
-
 ## AC Resistance
+
+There are a number of different methods to estimate the AC resistance of a cable, and many of them apply most accurately to given frequency ranges of the signal. In reality, the AC resistance should approach the DC resistance as the frequency moves to zero. As a result, and to avoid needing to develop multiple AC-resistance solutions, TetherCAD uses the RAC - TED - ML approximation of an AC resistance factor, which is multiplied by the DC resistance 
+
 Provide AC resistance in a way that allows scaling from DC resistance with frequency
 Present the specific equations used, rather than just pointing to them like in the original design. 
 
