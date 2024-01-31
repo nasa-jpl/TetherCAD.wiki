@@ -151,7 +151,7 @@ Then, the list is looped through again, and only layers with a length of less th
 
 ## AC Resistance
 
-There are a number of different methods to estimate the AC resistance of a cable, and many of them apply most accurately to given frequency ranges of the signal. In reality, the AC resistance should approach the DC resistance as the frequency moves to zero. As a result, and to avoid needing to develop multiple AC-resistance solutions, TetherCAD uses the RAC - TED - ML approximation of an AC resistance factor, which is multiplied by the DC resistance to provide an estimated AC resistance. This approximation, described in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, estimates the AC resistance with a maximum error of $\pm 0.09%$.
+There are a number of different methods to estimate the AC resistance of a cable, and many of them apply most accurately to given frequency ranges of the signal. In reality, the AC resistance should approach the DC resistance as the frequency moves to zero. As a result, and to avoid needing to develop multiple AC-resistance solutions, TetherCAD uses the RAC - TED - ML approximation of an AC resistance factor, which is multiplied by the DC resistance to provide an estimated AC resistance. This approximation, described in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, estimates the AC resistance with a maximum error of $\pm 0.09\%$.
 
 Provide AC resistance in a way that allows scaling from DC resistance with frequency
 Present the specific equations used, rather than just pointing to them like in the original design. 
