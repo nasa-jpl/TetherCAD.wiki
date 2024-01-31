@@ -151,10 +151,31 @@ Then, the list is looped through again, and only layers with a length of less th
 
 ## AC Resistance
 
-There are a number of different methods to estimate the AC resistance of a cable, and many of them apply most accurately to given frequency ranges of the signal. In reality, the AC resistance should approach the DC resistance as the frequency moves to zero. As a result, and to avoid needing to develop multiple AC-resistance solutions, TetherCAD uses the RAC - TED - ML approximation of an AC resistance factor, which is multiplied by the DC resistance to provide an estimated AC resistance. This approximation, described in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, estimates the AC resistance with a maximum error of $\pm 0.09\%$.
+There are a number of different methods to estimate the AC resistance of a cable, and many of them apply most accurately to given frequency ranges of the signal. In reality, the AC resistance should approach the DC resistance as the frequency moves to zero. As a result, and to avoid needing to develop multiple AC-resistance solutions, TetherCAD uses the RAC - TED - ML approximation of an AC resistance factor, which is multiplied by the DC resistance to provide an estimated AC resistance. This approximation, described in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, estimates the AC resistance with a maximum error of $\pm 0.09$\%. More information, such as the equations and relevant pages from this work are discussed in the dedicated AC resistance section.
 
-Provide AC resistance in a way that allows scaling from DC resistance with frequency
-Present the specific equations used, rather than just pointing to them like in the original design. 
+The individual equations involved will also be shown here for convenience. The first equation is the AC resistance factor $\Xi$. It is defined as the ratio of the AC resistance to the DC resistance, and can be approximated using the aforementioned approach by:
+$$\Xi = {R_{ac} \over R_{dc}} = {r^{2} \over \(2\delta_{i}^{'} - \delta_{i}^{'^{2}}\) \(1+y\)}$$
+
+Where $r$ is the radius of the cylindrical conductor, $\delta_{i}^{'}$ is a modified approximation for skin depth, and $y$ is a correction function.
+
+The modified skin depth is a more accurate approximation of the skin depth at low frequencies, and is equation 9.2 from page 22 of the previously mentioned source. This value can be calculated using the following equation:
+
+$$ \delta_{i}^{'} = \delta_{i}\[ 1 - exp\(-{r \over \delta_{i}}\)\] $$
+
+The variable $\delta_{i}$ is the usual calculation for the skin effect, which is calculated using the resistivity $\rho$ and magnetic permeability $\mu$ of the conductor, as well as the frequency $f$ of the signal as:
+
+$$ \delta_{i} = \sqrt{ {\rho \over \pi f \mu}} $$ 
+
+The correction function, $y$ is calculated with the equation:
+
+$$ y = {0.189774 \over \(1 + 0.272481\[z^{1.82938}-z^{−0.99457}\]^{2}\)^{1.0941 }} $$
+
+Where $z$ is found to be:
+
+$$ z = 0.62006 {r \over \delta_{i}} $$
+
+Each of these equations can be found on page 31 of the source, and a discussion of their choice of methods is found in section 12 of the same source. 
+
 
 # Future Work
 Talk about some future tools additions that may be explored, such as:
