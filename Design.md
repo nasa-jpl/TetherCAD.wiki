@@ -178,11 +178,34 @@ Each of these equations can be found on page 31 of the source, and a discussion 
 
 
 # Future Work
-Talk about some future tools additions that may be explored, such as:
-* Some representative tether designs (defaults)
-* AC Power Analysis
-* OOK Comm Analysis
-* QAM with OFDM Comm Analysis
+
+This section briefly presents some potential avenues for future work on TetherCAD:
+
+## Representative Tether Designs
+
+These would be a set of included python files containing some existing designs/templates to help the user get started. They could be coupled with pre-run analysis data on these designs to also providing starting templates for different performance metrics, such as power efficiency or strength. 
+
+## AC Power Analysis
+
+This feature is already in progress, but it would provide single phase & three phase AC power analysis using the existing RLCG transmission line model of the tether. The overall format of these analyses will be the same as the DC power analysis, with some additional constraints imposed by the use of the RLCG model. 
+
+
+## OOK Communication Analysis
+
+This is another in-progress feature. It uses the existing RLCG analysis to estimate the data rate for on-off keying methods while keeping the estimated bit error rate (BER) below a certain threshold. The initial implementation of this is finished but the approach needs to be debugged and results need to be verified as a relatively correct estimation.
+
+## QAM with OFDM Comm Analysis
+
+This feature would add a data rate analysis for quadrature amplitude modulation (QAM) with orthogonal frequency division multiplexing (OFDM) while keeping the estimated BER below a certain threshold. This was originally completed in an early version of the tools and needs porting to the current version. 
+
+## Stranded Cable Support
+
+Currently, wires within the tools are approximated using solid-core cables. This would add the ability to use stranded cables (in the analysis, not viewable in illustration) for AC power or communications calculations. 
+
+## Additional Geometry Flexibility
+
+The existing geometry system is able to handle a wide array of 
+
 * Stranded cable support (and estimation of AC resistance using it)
 * Support for Coaxial wires
 * More flexibility when defining tether geometries
