@@ -53,7 +53,7 @@ tether = RoundTetherDesign("Example", abrasionLayer, 100)
 # List of wires to use
 wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
 
-# Calculate AC resistance at 1kHz
+# Calculate AC resistance at 1MHz
 acResistance = ac_resistance(wireList[0], wireList[1], 1e6, 30)
 print("Resistance: %f ohms" % acResistance)
 ```
