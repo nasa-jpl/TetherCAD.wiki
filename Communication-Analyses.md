@@ -17,51 +17,6 @@ The inductance, capacitance, and conductance portions are asymptotic and calcula
 
 There are five analyses currently provided by `CommAnalysis.py`: one AC resistance calculation and the calculations of the four parameters as part of the RLCG model. 
 
-# AC Resistance
-
-The AC resistance analysis uses the RAD - TED - MC approach previously mentioned to estimate the resistance of a wire path due to the skin effect at a given frequency. It calculates the AC resistance factor, $\Xi = R_{ac} / R_{dc}$ which is used along with the DC resistance of the wire to find the AC resistance. Equations used to calculate $\Xi$ can be found on page 31 of "_Practical continuous functions for the internal impedance of solid cylindrical conductors_".
-
-The AC resistance calculation takes in four arguments:
-* Send wire: the wire object (electrical) used as a send path.
-* Return wire: the wire object (electrical) used as a return path.
-* Frequency: the frequency of the frequency of the signal in Hz. 
-* Temperature: the temperature of the wires in celsius. 
-
-An example calculating the AC resistance for a send/return path and its output are shown below:
-
-## Code
-```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.PowerAnalysis import ac_resistance
-
-# Construct a kapton insulated copper wire
-conductor = Layer("copper", "Conductor", 0.25)
-insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
-
-# Arrange the wires in a list
-wireList = [insulator, insulator, insulator, insulator]
-
-# Build the layers of the tether
-core = Layer("fep", "Core", 0.25, color="black")
-memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
-strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
-abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
-
-# Pass to a tether design object
-tether = RoundTetherDesign("Example", abrasionLayer, 100)
-
-# List of wires to use
-wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
-
-# Calculate AC resistance at 1MHz
-acResistance = ac_resistance(wireList[0], 1e6, 30)
-print("Resistance: %f ohms" % acResistance)
-```
-
-## Output
-
-![Screenshot 2024-02-09 at 2 49 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/265db784-0ac5-4832-a0ec-e0df797d78a4)
-
 
 # Resistance Parameter
 
