@@ -80,7 +80,7 @@ print("Resistance: %f ohms" % equivalentResistance)
 ```
 # AC Resistance
 
-The AC resistance analysis uses an approach from "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, specifically the RAC - TED - ML approach from page 31. This analysis estimates the resistance of a wire path due to the skin effect at a given frequency. It calculates the AC resistance factor, $\Xi = R_{ac} / R_{dc}$ which is used along with the DC resistance of the wire to find the AC resistance. Equations used to calculate $\Xi$ can be found on page 31 of "_Practical continuous functions for the internal impedance of solid cylindrical conductors_".
+The AC resistance analysis uses an approach from "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, specifically the RAC - TED - ML approach. This analysis estimates the resistance of a wire path due to the skin effect at a given frequency. It calculates the AC resistance factor: $\Xi = R_{ac} / R_{dc}$ which is used along with the DC resistance of the wire to find the AC resistance. Equations used to calculate $\Xi$ can be found on page 31 of "_Practical continuous functions for the internal impedance of solid cylindrical conductors_".
 
 The AC resistance calculation takes in four arguments:
 * Send wire: the wire object (electrical) used as a send path.
