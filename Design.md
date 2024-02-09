@@ -204,14 +204,17 @@ Currently, wires within the tools are approximated using solid-core cables. This
 
 ## Additional Geometry Flexibility
 
-The existing geometry system is able to handle a wide array of 
+The existing geometry system is able to handle a wide array of round tether designs. However, it does not guarantee that the organization of the members/layers within the design are optimal. Some future work may add the ability to manually change the position of members in a design. 
 
-* Stranded cable support (and estimation of AC resistance using it)
-* Support for Coaxial wires
-* More flexibility when defining tether geometries
-* Flat and Coaxial tether design objects
-* Potentially a GUI for simple use
+## Stranded Cable Support
 
+Currently, the system approximates all wires, stranded or solid as solid. As stranded cables tend to different resistance properties (more for DC, less for high-frequency AC), as well as different mass estimates/flexibility: direct support for stranded conductors may be added in the future.
 
+## Tether Geometry Flexibility
 
+TetherCAD only supports the definition of round tether designs formed by organizing members and layers radially. Other designs methodologies such as ribbon cable or flat tethers may be added in the future, and analyses will be adapted to the different format. 
+
+## GUI for Initial Designs
+
+TetherCAD was designed to be a python library to allow for easy use and to allow users to build their own methods on top of the existing definition and analysis functionality. However, for defining simple designs it may be beneficial to provide a graphical interface to get new users started. Future work may define a small python-based GUI that supports making simple designs. 
 
