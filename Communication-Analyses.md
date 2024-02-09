@@ -10,8 +10,7 @@ A depiction of this model can be seen in the following figure (Credit Mathworks,
 
 ![image](https://github.jpl.nasa.gov/storage/user/10303/files/fb6b6e6f-089c-44e2-aaed-ad9230bf6a28 "RLCG Model Depiction")
 
-
-The resistive portion of the RLCG model is frequency dependent, using an AC resistance analysis specified in "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, specifically the RAC - TED - ML approach from page 31. It also uses equations from "_Transmission Lines and Lumped Circuits_" by Giovanni Miano and Antonio Maffucci.
+The resistive portion of the RLCG model is frequency dependent, and uses the `ac_resistance()` function from the electrical analyses.  It also uses equations from "_Transmission Lines and Lumped Circuits_" by Giovanni Miano and Antonio Maffucci.
 
 The inductance, capacitance, and conductance portions are asymptotic and calculated using equations from "_Analysis of Multiconductor Transmission Lines_" by Clayton R. Paul. The specific pages/equations used are specified by comments at each function in `CommAnalysis.py`.
 
