@@ -32,7 +32,7 @@ An example calculating the AC resistance for a send/return path and its output a
 ## Code
 ```
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.CommAnalysis import ac_resistance
+from tethercad.calculation_libraries.PowerAnalysis import ac_resistance
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -54,12 +54,14 @@ tether = RoundTetherDesign("Example", abrasionLayer, 100)
 wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
 
 # Calculate AC resistance at 1MHz
-acResistance = ac_resistance(wireList[0], wireList[1], 1e6, 30)
+acResistance = ac_resistance(wireList[0], 1e6, 30)
 print("Resistance: %f ohms" % acResistance)
 ```
 
 ## Output
-![Screenshot 2024-01-05 at 4 55 05 PM](https://github.jpl.nasa.gov/storage/user/10303/files/41823476-5988-4702-a212-6dad74c2846a)
+
+![Screenshot 2024-02-09 at 2 49 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/265db784-0ac5-4832-a0ec-e0df797d78a4)
+
 
 # Resistance Parameter
 
