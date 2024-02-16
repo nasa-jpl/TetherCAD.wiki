@@ -116,6 +116,18 @@ Generally, the material database access is done internally by anything that need
 
 `get_material_entry("material name")` can be used to return a DataFrame of the entry, and the `get_material_property(materialEntry, "property")` function can be used to cleanly extract a specific value from that entry. 
 
+### Changing the Database location
+
+By default, the `DatabaseControl` object searches its own directory for the material database and any wire databases. However, for ease of use with custom implementations the user can also specify their own directory in which to search. To facilitate this, the `DatabaseControl` object has the `'load_from_folder()` function. This function takes a string containing the path to the folder containing the database files, and reloads the database object from files contained in that folder. Stick this function call at the top of the program to ensure it is reloaded for all analyses:
+
+```
+from tethercad.databases.DatabaseControl import DatabaseControl, searchEntry, build_multiplier
+from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+
+databases = DatabaseControl()
+
+databases.load_from_folder('path/to/your/folder') # Searches for material and wire databases from the specified location
+```
 
 ### Getting Wire Entries
 
