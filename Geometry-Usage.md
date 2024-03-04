@@ -82,10 +82,13 @@ The "L" designation represents concentric organization. For example: "L1" repres
 
 The following figures depict the numbering rules for concentric and radial paths:
 
-![Screenshot 2023-08-15 at 4 24 19 PM](https://github.jpl.nasa.gov/storage/user/10303/files/f12f1b87-315f-45ed-a039-1750d50d57ca) ![Screenshot 2023-08-15 at 4 24 56 PM](https://github.jpl.nasa.gov/storage/user/10303/files/ba26ee5b-2c27-4908-a4ea-69dbf9e13ecb)
+![Screenshot 2024-03-04 at 6 14 05 PM](https://github.jpl.nasa.gov/storage/user/10303/files/4e444508-9f26-435a-b980-442c711607c7)
+![Screenshot 2024-03-04 at 6 14 15 PM](https://github.jpl.nasa.gov/storage/user/10303/files/a3786172-e49a-4b18-b2d6-2cbc32e4a43b)
+
 
 This figure shows the paths of all layers in the example tether:
 
-![Screenshot 2023-08-14 at 7 57 39 PM](https://github.jpl.nasa.gov/storage/user/10303/files/a14410ee-5e50-49a8-b5b6-2c0b65c477a8)
+![Screenshot 2024-03-04 at 6 14 36 PM](https://github.jpl.nasa.gov/storage/user/10303/files/971d606a-dc7e-46ce-a02e-86abb4a99c10)
+
 
 
