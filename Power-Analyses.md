@@ -29,58 +29,32 @@ Here is an example of defining a 100m tether using vendor data, and then running
 
 ### Code
 ```
-from tethercad.databases.DatabaseControl import DatabaseControl, searchEntry, build_multiplier
 from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.PowerAnalysis import dc_power_transmission_analysis
 
-databases = DatabaseControl()
+# Construct a kapton insulated copper wire
+conductor = Layer("copper", "Conductor", 0.25)
+insulator = Wire("electrical", "kapton", "Kapton Wire", 0.15, innerLayer=conductor)
 
-### Build wire from database ###
-wireData = databases.wire_db_dict["Teledyne-HV-FEP-2023"]
-wireQueryDict = {"Part #" : "178-9560"}
-wireEntry = searchEntry(wireData, wireQueryDict)
-wire = Wire.from_entry("electrical", wireEntry)
+# Arrange the wires in a list
+wireList = [insulator, insulator, insulator, insulator]
 
-### Determine dimensions of fiber optics ###
-core_od = 9 * build_multiplier("micron", "mm")
-cladding_od = 125 * build_multiplier("micron", "mm")
-jacket_od = 1.7
+# Build the layers of the tether
+core = Layer("fep", "Core", 0.25, color="black")
+memLayer = Layer("fep", "Wires", 0.1, innerLayer=core, memberList=wireList)
+strength_layer = Layer("vectran_kuraray_ht", "strength_layer", 0.15, innerLayer=memLayer)
+abrasionLayer = Layer("ptfe", "abrasion", 0.2, innerLayer=strength_layer)
 
-### Calculate thicknesses ###
-core_thickness = core_od / 2
-clad_thickness = (cladding_od - core_od) / 2
-jacket_thickness = (jacket_od - cladding_od) / 2
+# Pass to a tether design object
+tether = RoundTetherDesign("Example", abrasionLayer, 100)
 
-### Override fiber optic object with a custom one that matches the measured size ###
-core = Layer("silica", "silica_core", core_thickness)
-cladding = Layer("silica", "silica_cladding", clad_thickness, innerLayer=core)
-fo = Wire("optical", "lcp", "Linden SPE-7209", jacket_thickness, innerLayer=cladding)
-
-### Build arrangement of radial members ###
-wireList = [wire, fo, wire, wire, fo, wire]
-
-### Build Layer Tree ###
-core = Layer("fep", "FEP Core", 0.5)
-memLayer = Layer("fep", "Members", 1, innerLayer=core, memberList=wireList, helixAngle=65)
-strength = Layer("vectran_kuraray_ht", "strength", 0.3, innerLayer=memLayer)
-abrasion = Layer("fep", "abrasion", 0.25, innerLayer=strength, color="olivedrab")
-
-### Create tether design using the layer tree, and set the length to 100m ###
-hundred_m_tether = RoundTetherDesign("Example Tether 100m", abrasion, 100)
-
-### Grab all wires in the design and specify send/return paths ###
-powerWireList = hundred_m_tether.findWires("electrical")
+# Find wires in this design
+powerWireList = tether.findWires("electrical")
 send_names = [powerWireList[0], powerWireList[2]]
 return_names = [powerWireList[1], powerWireList[3]]
 
-### Run the DC Power Analysis ###
-efficiency = dc_power_transmission_analysis(hundred_m_tether, 240, 1000, send_names, return_names, True)
-
-### Draw Tether ###
-hundred_m_tether.illustrate(figdim=5)
+# Run a DC Power Analysis
+efficiency = dc_power_transmission_analysis(tether, 500, 1000, send_names, return_names, True)
 ```
 
 ### Output
-<img width="374" alt="Screenshot 2023-12-29 at 4 07 20 PM" src="https://github.jpl.nasa.gov/storage/user/10303/files/983ef80b-e080-44ac-acd9-4871c7e37a28">
-
-![Screenshot 2023-08-22 at 7 41 00 PM](https://github.jpl.nasa.gov/storage/user/10303/files/bfcb15ed-a0ce-44d6-8ff2-0e4ead97fce1)
+![Screenshot 2024-03-04 at 6 20 39 PM](https://github.jpl.nasa.gov/storage/user/10303/files/40abf80f-bf81-42c0-8ec2-c77834f51e30)
