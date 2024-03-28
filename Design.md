@@ -72,7 +72,7 @@ Wires are common within electromechanical tethers, and as a result a special des
 
 ### Electrical Wires
 
-Electrical wires, representing wires that transmit electricity, are made of two basic components in TetherCAD: a conductor (inner) layer, and an insulation layer. While wires in other applications may have a variety of other layers providing additional strength and shielding, adding these addition layers is left to the user to keep the wire class as generic as possible. 
+Electrical wires, representing wires that transmit electricity, are made of two basic components in TetherCAD: a conductor (inner) layer, and an insulation layer. While wires in other applications may have a variety of other layers providing additional strength and shielding, adding these additional layers is left to the user to keep the wire class as generic as possible. 
 
 ### Optical Wires
 
