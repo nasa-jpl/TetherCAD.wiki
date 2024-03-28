@@ -114,7 +114,7 @@ The database system also provides a number of functions for unit conversions. Wh
 
 The process for converting temperature values works differently however. Temperature values present as part of a larger unit, such as "K/m^2" can be converted to another format using a multiplier, but simply converting "K" to "C" does not work this way. As a result, this specific case is handled by its own set of functions.
 
-The conversion multipliers from a given unit to other units is specified using a number of functions. Additional conversion functions can be added to the tools by following the same format, and updating the `get_conf_func()` function. In the future, it is likely this will take the form of a table system, to avoid the need for redundant functions to perform the conversion. 
+The conversion multipliers from a given unit to other units is specified using a number of functions. Additional conversion functions can be added to the tools by following the same format, and updating the `get_conv_func()` function. In the future, it is likely this will take the form of a table system, to avoid the need for redundant functions to perform the conversion. 
 
 # Analyses Design
 
