@@ -30,6 +30,7 @@ Here is an example of defining a 100m tether using vendor data, and then running
 ### Code
 ```
 from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.PowerAnalysis import dc_power_transmission_analysis
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
