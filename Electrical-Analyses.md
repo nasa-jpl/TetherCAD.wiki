@@ -78,6 +78,9 @@ wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
 equivalentResistance = calculate_equivalent_resistance(wireList, 30)
 print("Resistance: %f ohms" % equivalentResistance)
 ```
+## Output
+![Screenshot 2024-01-04 at 5 18 45 PM](https://github.jpl.nasa.gov/storage/user/10303/files/eea4c039-fa08-4007-befc-c693f12469e6)
+
 # AC Resistance
 
 The AC resistance analysis uses an approach from "_Practical continuous functions for the internal impedance of solid cylindrical conductors_", by David W. Knight, specifically the RAC - TED - ML approach. This analysis estimates the resistance of a wire path due to the skin effect at a given frequency. It calculates the AC resistance factor: $\Xi = R_{ac} / R_{dc}$ which is used along with the DC resistance of the wire to find the AC resistance. Equations used to calculate $\Xi$ can be found on page 31 of "_Practical continuous functions for the internal impedance of solid cylindrical conductors_".
@@ -123,5 +126,4 @@ print("Resistance: %f ohms" % acResistance)
 
 ![Screenshot 2024-02-09 at 2 49 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/265db784-0ac5-4832-a0ec-e0df797d78a4)
 
-## Output
-![Screenshot 2024-01-04 at 5 18 45 PM](https://github.jpl.nasa.gov/storage/user/10303/files/eea4c039-fa08-4007-befc-c693f12469e6)
+
