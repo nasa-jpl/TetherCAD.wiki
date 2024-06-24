@@ -4,6 +4,8 @@ The first portion of using the tools is to construct a given tether design using
 
 This section describes more detailed usage for TetherCADs geometry system. This system was created as a way for users to properly describe the construction of their tethers. These tethers are often manufactured by layering/wrapping materials from the inside out, and as a result our geometry construction follows this methodology. 
 
+The module dealing with the geometry and physical properties of tethers is the `tether_analysis.TetherDesign` module. Each of the following classes and helper methods are defined there. 
+
 There are three main classes used within the geometry definition of a tether, each with its own intended purpose:
 * **Layer**: A class that represents a layer of material, the fundamental building block of a geometry design
 * **Wire**: A special designation of layer used to identify structures used to carry power/data
