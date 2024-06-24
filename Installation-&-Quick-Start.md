@@ -2,8 +2,7 @@ This page indicates how to install and quickly begin using TetherCAD.
 
 # Installation
 
-TetherCAD can be installed using the setup.py file included. Simply clone the repository, move to the repository folder and run:
-`python3 -m setup.py install` to install the library directly on your system or within a virtual environment. 
+TetherCAD can be installed using the setup.py file included. Simply clone the repository, move to the repository folder and install using the `setup.py` file to install the library directly on your system or within a virtual environment. If an error is encountered where `setuptools` is missing, then this package should be installed and before the python setup file. 
 
 # Quick Start
 
@@ -14,7 +13,7 @@ A piece of simple example code building a tether is shown below:
 
 ### Code:
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
