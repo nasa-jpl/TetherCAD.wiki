@@ -138,6 +138,10 @@ Once the database has been loaded (using the database dictionary from the Databa
 An example of this process, used to select a wire and optical fiber by their respective part numbers is shown below:
 
 ```
+from databases.DatabaseControl import DatabaseControl, searchEntry
+
+databases = DatabaseControl()
+
 foData = databases.optical_db_dict["LindenPhotonics-RadHard-2023"]
 wireData = databases.wire_db_dict["Teledyne-HV-FEP-2023"]
 
