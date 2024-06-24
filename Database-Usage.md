@@ -104,7 +104,9 @@ Once loaded into the system, each database is loaded into one of three areas.
 The material database is loaded into the material_db member function, and the wire/optical fiber databases are each loaded into their own dictionary with a key matching the database name (the filename without the _WireDB.csv or _OpticalDB.csv endings). The database is stored as the value in the form of a pandas DataFrame. For example, the Teledyne-HV-FEP-2023 wire database and LindenPhotonics-RadHard-2023 database can be accessed with the following code:
 
 ```
-databases = DatabaseControl()
+import databases.DatabaseControl as DB
+
+databases = DB.DatabaseControl()
 
 foData = databases.optical_db_dict["LindenPhotonics-RadHard-2023"]
 wireData = databases.wire_db_dict["Teledyne-HV-FEP-2023"]
