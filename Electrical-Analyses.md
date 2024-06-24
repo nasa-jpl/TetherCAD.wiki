@@ -15,8 +15,8 @@ An example of calculating the resistance for one of the wires in a tether design
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.PowerAnalysis import calculate_wire_resistance
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.PowerAnalysis import calculate_wire_resistance
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -52,8 +52,8 @@ An example of calculating the equivalent resistance for two wires is given below
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.PowerAnalysis import calculate_equivalent_resistance
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.PowerAnalysis import calculate_equivalent_resistance
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -92,8 +92,8 @@ An example calculating the AC resistance for a send/return path and its output a
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.PowerAnalysis import ac_resistance
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.PowerAnalysis import ac_resistance
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
