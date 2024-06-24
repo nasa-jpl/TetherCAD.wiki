@@ -29,8 +29,8 @@ An example calculating the per-unit-length impedance for a tether design is show
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.CommAnalysis import resistance_parameter
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.CommAnalysis import resistance_parameter
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -72,8 +72,8 @@ An example showing how to calculate this function using an example tether design
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.CommAnalysis import inductance_parameter
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.CommAnalysis import inductance_parameter
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -114,8 +114,8 @@ An example of calculating the per-unit-length capacitance and its output is show
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.CommAnalysis import capacitance_parameter
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.CommAnalysis import capacitance_parameter
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -157,8 +157,8 @@ An example showing how to calculate the conductance parameter using a tether des
 
 ## Code 
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.CommAnalysis import conductance_parameter
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.CommAnalysis import conductance_parameter
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
