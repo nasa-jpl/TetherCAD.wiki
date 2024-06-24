@@ -90,13 +90,15 @@ The dc_power_transmission_analysis is then called, passing tether object, a line
 
 # Running Tests
 
-The tests for the system are built using pytest, and can be run from within the tethercad folder using the command:
-`python3 -m pytest tests/<test_filename>.py
+The tests for the system are built using pytest, and can be run from within the tethercad/tests folder using the command:
+`python3 -m pytest <test_filename>.py`. At the moment, running tests from outside this folder does not work due to pathing with the test databases. 
 
 As of writing there are three test files: 
 * test_analyses.py
 * test_databases.py
 * test_tether_design.py
+
+From within the tests folder, the command to run all three would be: `python3 -m pytest test_analyses.py test_databases.py test_tether_design.py`. 
 
 The first file tests the set of analysis functions, verifying that the results look correct. 
 
