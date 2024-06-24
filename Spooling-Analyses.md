@@ -34,8 +34,8 @@ An example of using the analysis and its output can be seen below:
 
 ### Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.SpoolAnalysis import squarepack_spool_capacity
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.SpoolAnalysis import squarepack_spool_capacity
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -79,8 +79,8 @@ An example using this function with a tether design and the resulting output can
 
 ### Code 
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.SpoolAnalysis import hexpack_spool_capacity
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.SpoolAnalysis import hexpack_spool_capacity
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -124,8 +124,8 @@ The `average_margined_spool_capacity()` function can be found in `SpoolAnalysis.
 An example using this analysis to estimate the capacity of a spool for a tether design, with 20% margin is shown below:
 ### Code 
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.SpoolAnalysis import average_margined_spool_capacity
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.SpoolAnalysis import average_margined_spool_capacity
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -166,8 +166,8 @@ This analysis can be called using the `determine_spool_width()` function from `S
 
 ### Code 
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.SpoolAnalysis import determine_spool_width
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.SpoolAnalysis import determine_spool_width
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -207,8 +207,8 @@ This analysis can be called using the `determine_spool_od()` function from `Spoo
 
 ### Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
-from tethercad.calculation_libraries.SpoolAnalysis import determine_spool_od
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from calculation_libraries.SpoolAnalysis import determine_spool_od
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -243,7 +243,7 @@ This analysis uses the dimensions of a spool (ID, OD, Width) to quickly calculat
 This analysis can be run using the `determine_spool_vol()` function in `SpoolAnalysis.py` and an example of its use can be seen below:
 ### Code
 ```
-from tethercad.calculation_libraries.SpoolAnalysis import determine_spool_vol
+from calculation_libraries.SpoolAnalysis import determine_spool_vol
 
 vol = determine_spool_vol(200, 100, 150)
 print("Volume available for tether: %f mm^3" % vol)
