@@ -90,7 +90,7 @@ The DatabaseControl class is a singleton, meaning only one is allowed within the
 A DatabaseControl object can be accessed with the following code:
 
 ```
-import tethercad.databases.DatabaseControl as DB
+import databases.DatabaseControl as DB
 
 databases = DB.DatabaseControl()
 ```
@@ -121,8 +121,8 @@ Generally, the material database access is done internally by anything that need
 By default, the `DatabaseControl` object searches its own directory for the material database and any wire databases. However, for ease of use with custom implementations the user can also specify their own directory in which to search. To facilitate this, the `DatabaseControl` object has the `'load_from_folder()` function. This function takes a string containing the path to the folder containing the database files, and reloads the database object from files contained in that folder. Stick this function call at the top of the program to ensure it is reloaded for all analyses:
 
 ```
-from tethercad.databases.DatabaseControl import DatabaseControl, searchEntry, build_multiplier
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from databases.DatabaseControl import DatabaseControl, searchEntry, build_multiplier
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
 databases = DatabaseControl()
 
