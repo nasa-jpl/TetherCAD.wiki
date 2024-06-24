@@ -12,7 +12,7 @@ An example of calculating the mass information for a given tether design with an
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -52,7 +52,7 @@ An example of the `unhelixStrength` analysis can be seen below using the example
 ### Code
 
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -87,7 +87,7 @@ An example of the `straightRunStrength` analysis can be seen below using the exa
 
 ### Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
@@ -127,7 +127,7 @@ The `calculateMinBendRadius()` function calculates each of these guidelines and 
 
 ## Code
 ```
-from tethercad.tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
+from tether_analysis.TetherDesign import Layer, Wire, RoundTetherDesign
 
 # Construct a kapton insulated copper wire
 conductor = Layer("copper", "Conductor", 0.25)
