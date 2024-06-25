@@ -2,7 +2,9 @@ This page indicates how to install and quickly begin using TetherCAD.
 
 # Installation
 
-TetherCAD can be installed using the setup.py file included. Simply clone the repository, move to the repository folder and install using the `setup.py` file to install the library directly on your system or within a virtual environment. If an error is encountered where `setuptools` is missing, then this package should be installed and before the python setup file. 
+TetherCAD can be installed using the setup.py file included. Simply clone the repository, move to the repository folder and install using the `setup.py` file to install the library directly on your system or within a virtual environment. If an error is encountered where `setuptools` is missing, then this package should be installed and before the python setup file. Installing within a Python3 virtual environment is recommended. 
+
+To install the library within, clone it to a folder, move into the folder and run: `pip3 install .`
 
 # Quick Start
 
