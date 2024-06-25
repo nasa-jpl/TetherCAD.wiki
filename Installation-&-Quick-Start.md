@@ -38,10 +38,8 @@ tether.tetherDetails()
 ```
 ### Output:
 
-![image](https://github.jpl.nasa.gov/storage/user/10303/files/aec29926-7b1d-4345-9cf6-d9e9554fd085)
-
-<img width="584" alt="Screenshot 2024-01-02 at 10 01 39 AM" src="https://github.jpl.nasa.gov/storage/user/10303/files/8d061b85-705a-481d-a447-989b44b22306">
-
+![example_geometry](https://github.com/nasa-jpl/TetherCAD/assets/17715764/ce4e705a-ba7f-44c3-a940-2c446c0f2fab)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/da8c04d9-b518-4365-8dfc-f5447ed19964)
 
 
 ### Explanation:
@@ -77,7 +75,7 @@ efficiency = dc_power_transmission_analysis(tether, 500, 1000, send_paths, retur
 ```
 ### Output:
 
-<img width="343" alt="Screenshot 2024-01-02 at 10 03 20 AM" src="https://github.jpl.nasa.gov/storage/user/10303/files/6ef76197-d38b-4a05-9100-329edcc4171f">
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/4244e631-0c33-4ce6-8cee-895b6f95607b)
 
 
 ### Explanation
