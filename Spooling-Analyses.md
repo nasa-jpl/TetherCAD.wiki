@@ -17,7 +17,8 @@ Spools generally have three dimensions, but there is a variety of nomenclature f
 
 An illustration is provided for clarity:
 
-![SpoolRepresentation](https://github.jpl.nasa.gov/storage/user/10303/files/c097a08e-7ea4-4a70-8ea6-fea15a164359)
+<img width="565" alt="Screenshot 2024-06-26 at 1 13 04 PM" src="https://github.com/nasa-jpl/TetherCAD/assets/17715764/2cbc3c7d-9c2d-4ad6-a4dd-374b5e7b8c88">
+
 
 ## Squarepack Spool Capacity
 
