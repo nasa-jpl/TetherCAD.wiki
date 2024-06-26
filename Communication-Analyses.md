@@ -19,11 +19,11 @@ There are five analyses currently provided by `CommAnalysis.py`: one AC resistan
 
 # Resistance Parameter
 
-The resistance parameter analysis uses the AC resistance analysis and combines it with equations for the impedance and surface inductance to calculate the per-unit-length impedance of a tether design in Ohm/m. Equations 5.42 and 5.44 for the surface inductance and surface impedance can be found on pages 196 and 197 of "_Transmission Lines and Lumped Circuits_" by Giovanni Miano and Antonio Maffucci. The function `resistance_parameter()` can be found in `CommAnalysis.py` and takes the following arguments:
+The resistance parameter analysis uses the AC resistance analysis from the electrical analyses, but converts it into a unit of Ohm/m. This analysis has the following arguments:
 * send_wire: A Wire object (electrical) within a tether design to act as the send path.
 * return_wire: A Wire object (electrical) within a tether design to act as the return path.
 * frequency: The frequency of the signal in Hz.
-* temperature: The temperature of the wires in celsius. 
+* temperature: The temperature of the wires in Celsius. 
 
 An example calculating the per-unit-length impedance for a tether design is shown below:
 
@@ -57,7 +57,7 @@ print("Impedance: {} ohm/m".format(imped))
 ```
 
 ## Output
-![Screenshot 2024-01-08 at 6 26 27 PM](https://github.jpl.nasa.gov/storage/user/10303/files/86ba3b77-f641-4ffe-8ce8-99783daae0e2)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/dae18b96-d954-4f35-afc2-86c24e411695)
 
 
 # Inductance Parameter
@@ -100,7 +100,7 @@ print("Inductance: {} H/m".format(inductance))
 ```
 
 ## Output
-![Screenshot 2024-01-09 at 6 38 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/2180f724-9047-427c-a9b1-34bc0a3edb0e)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/e2cfdfd5-ef33-4c14-87c4-1feabaf40c1a)
 
 # Capacitance Parameter
 
@@ -142,7 +142,7 @@ print("Capacitance: {} F/m".format(capacitance))
 ```
 
 ## Output
-![Screenshot 2024-01-09 at 7 13 53 PM](https://github.jpl.nasa.gov/storage/user/10303/files/1a157876-032e-4b0e-a87d-b868f9603959)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/9573d1d5-642b-4f73-a8a1-4d5b74ed7c32)
 
 
 # Conductance Parameter
@@ -179,9 +179,9 @@ tether = RoundTetherDesign("Example", abrasionLayer, 100)
 # List of wires to use
 wireList = [tether.getLayerAtPath("L3M1L1"), tether.getLayerAtPath("L3M3L1")]
 
-# Calculate unit length impedance 
+# Calculate unit length conductance
 conductance = conductance_parameter(wireList[0], wireList[1])
 print("Conductance: {} S/m".format(conductance))
 ```
 ## Output 
-![Screenshot 2024-01-09 at 7 43 38 PM](https://github.jpl.nasa.gov/storage/user/10303/files/39e45eee-f736-478c-84cc-a7fba9f85a26)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/18eca017-aded-448e-9d2e-09d283e9e677)
