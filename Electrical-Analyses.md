@@ -40,7 +40,7 @@ print("Resistance: %f ohms" % singleWireResistance)
 ```
 
 ## Output
-![Screenshot 2024-01-04 at 5 11 41 PM](https://github.jpl.nasa.gov/storage/user/10303/files/f9f8931e-fae9-41fd-ac67-a20c23ca0094)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/173008cf-0979-46f4-974d-c38328216455)
 
 # Equivalent Resistance
 
@@ -79,7 +79,7 @@ equivalentResistance = calculate_equivalent_resistance(wireList, 30)
 print("Resistance: %f ohms" % equivalentResistance)
 ```
 ## Output
-![Screenshot 2024-01-04 at 5 18 45 PM](https://github.jpl.nasa.gov/storage/user/10303/files/eea4c039-fa08-4007-befc-c693f12469e6)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/cdac6fd5-0c0a-4be1-bb61-28149b2be063)
 
 # AC Resistance
 
@@ -124,6 +124,6 @@ print("Resistance: %f ohms" % acResistance)
 
 ## Output
 
-![Screenshot 2024-02-09 at 2 49 29 PM](https://github.jpl.nasa.gov/storage/user/10303/files/265db784-0ac5-4832-a0ec-e0df797d78a4)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/a6057cb4-293f-4160-8a5e-e4af14604b14)
 
 
