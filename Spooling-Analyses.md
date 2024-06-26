@@ -23,7 +23,8 @@ An illustration is provided for clarity:
 ## Squarepack Spool Capacity
 
 This analysis estimates the amount of a given tether design that can fit on a given spool by approximating perfect level winding. The wires are perfectly stacked on top of each other like stacking squares as shown in cross-section below:
-![Screenshot 2024-01-10 at 6 58 48 PM](https://github.jpl.nasa.gov/storage/user/10303/files/5761426d-b10a-4640-b3f4-9d9b1e3c5d12)
+
+<img width="625" alt="Screenshot 2024-05-03 at 2 50 25 PM" src="https://github.com/nasa-jpl/TetherCAD/assets/17715764/c3268b30-2d10-40c9-b81a-d2c268869b1f">
 
 The squares are rotated around the spool at each of their radii from the center axis, the circumference is calculated, and all of the circumference values are summed to give the total length of tether that this spool can fit. This analysis can be run using the `squarepack_spool_capacity()` function found in `SpoolAnalysis.py`, returns the capacity in meters, and takes the following arguments:
 * innerDiameter: The inner diameter (ID) of the spool in mm. 
