@@ -58,4 +58,4 @@ efficiency = dc_power_transmission_analysis(tether, 500, 1000, send_names, retur
 ```
 
 ### Output
-![Screenshot 2024-03-04 at 6 20 39 PM](https://github.jpl.nasa.gov/storage/user/10303/files/40abf80f-bf81-42c0-8ec2-c77834f51e30)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/a0d20dfb-da4b-4407-a5a5-4139f7fbe564)
