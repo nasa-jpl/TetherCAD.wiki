@@ -61,7 +61,7 @@ print("Spool capacity: %fm" % capacity)
 ```
 
 ### Output
-![Screenshot 2024-01-10 at 7 14 12 PM](https://github.jpl.nasa.gov/storage/user/10303/files/90146ee4-8c4a-4cc3-b832-e6446626646e)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/99d318eb-467b-404e-9ffb-3bd336a00b65)
 
 ## Hexpack Spool Capacity
 
@@ -106,7 +106,7 @@ print("Spool capacity: %fm" % capacity)
 ```
 
 ### Output
-![Screenshot 2024-01-11 at 11 29 06 AM](https://github.jpl.nasa.gov/storage/user/10303/files/53169da4-fe04-4718-b01f-df19fecf60af)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/2d9db4f1-6abd-4a8f-b80b-236ac61d52bd)
 
 ## Average Margined Spool Capacity
 
@@ -151,7 +151,7 @@ print("Spool capacity: %fm" % capacity)
 ```
 
 ### Output
-![Screenshot 2024-01-11 at 11 41 13 AM](https://github.jpl.nasa.gov/storage/user/10303/files/b1178313-68d3-4d88-b081-4e35030734a4)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/8032f1ef-9279-435c-83e8-807fc77360e4)
 
 ## Determine Spool Width
 
@@ -192,7 +192,7 @@ capacity = determine_spool_width(tether, tether.minBendRadius*2, 300)
 ```
 
 ### Output
-![Screenshot 2024-01-11 at 12 15 09 PM](https://github.jpl.nasa.gov/storage/user/10303/files/6a64d291-d362-43c7-aa61-49cd22edca6e)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/2f18c539-7afb-41e1-8269-fa4d3c1f3901)
 
 ## Determine Spool OD
 
@@ -233,7 +233,7 @@ capacity = determine_spool_od(tether, tether.minBendRadius*2, 150)
 ```
 
 ### Output
-![Screenshot 2024-01-11 at 12 14 23 PM](https://github.jpl.nasa.gov/storage/user/10303/files/29bbd07a-cd76-4fea-a8ac-6f2604829fe4)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/b8c40c65-233f-4446-a50e-0fd39cd71321)
 
 ## Determine Spool Volume
 
@@ -252,4 +252,4 @@ print("Volume available for tether: %f mm^3" % vol)
 ```
 
 ### Output
-![Screenshot 2024-01-11 at 12 21 31 PM](https://github.jpl.nasa.gov/storage/user/10303/files/b109ea1c-77f2-4e9d-a160-1283f36251c9)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/8b70b71f-0090-4db8-977c-09b48a4e6c56)
