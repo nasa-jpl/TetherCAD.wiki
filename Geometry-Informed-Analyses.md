@@ -35,7 +35,7 @@ mass = tether.calculateMass(breakdown=False, verbose=True)
 ```
 
 ## Output (Abbreviated)
-![Screenshot 2024-01-03 at 5 40 45 PM](https://github.jpl.nasa.gov/storage/user/10303/files/95b360df-a592-4126-992c-0f008b8f8b07)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/39bdc017-9418-4486-980d-5dfbe62f7510)
 
 # Strength
 
@@ -75,7 +75,7 @@ strengthUpperBound = tether.unhelixStrength(output=True, verbose=True)
 ```
 
 ### Output 
-![Screenshot 2024-01-03 at 6 41 20 PM](https://github.jpl.nasa.gov/storage/user/10303/files/686821cc-9a2f-4faa-8cdd-c58adcc629a9)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/d5f93e79-7a8b-4cd3-a722-49aa86a8c1ab)
 
 ## Straight Run Strength
 
@@ -110,7 +110,7 @@ strengthLowerBound = tether.straightRunStrength(output=True, verbose=True)
 ```
 
 ### Output (abbreviated)
-![Screenshot 2024-01-04 at 4 20 06 PM](https://github.jpl.nasa.gov/storage/user/10303/files/6f6c442e-26b5-414b-bfc5-6bf83129d745)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/30cfa8ae-3589-4230-ba07-5b96b47df91f)
 
 # Minimum Bend Radius
 
@@ -151,5 +151,5 @@ print("Min Bend Radius: %f mm" % minBend)
 ```
 
 ## Output
-![Screenshot 2024-01-05 at 5 08 12 PM](https://github.jpl.nasa.gov/storage/user/10303/files/9c9a5ab8-c196-4aae-8667-18a34c4c6a8c)
+![image](https://github.com/nasa-jpl/TetherCAD/assets/17715764/4e1787e4-8044-4a53-99f0-c5c735fd8f1f)
 
