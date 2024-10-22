@@ -121,7 +121,7 @@ The `RoundTetherDesign` class has a function called `calculateMinBendRadius()` w
 
 These guidelines are adapted from the following sources:
 [Fiber Optic Association](https://www.thefoa.org/tech/ref/install/bend_radius.html#:~:text=The%20normal%20recommendation%20for%20fiber,10%20times%20the%20cable%20diameter)
-[CMA Cable (NO LONGER EXISTS, FIND NEW SOURCE!)](https://www.cmacable.com/wp-content/uploads/2019/03/190328-calc-min-bend-radius-conductive-cables.pdf)
+[Anixter](https://www.anixter.com/en_us/resources/literature/wire-wisdom/minimum-bend-radius.html)
 
 The `calculateMinBendRadius()` function calculates each of these guidelines and returns the greatest as the minimum bend radius of the tether. This information is calculated on the creation of a `RoundTetherDesign` object and is printed with the `tetherDetails()` function, but can also be run standalone:
 
